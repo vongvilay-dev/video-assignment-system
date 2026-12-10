@@ -196,13 +196,15 @@
   <!-- Navbar -->
   <div class="navbar">
     <h2 data-i18n="navTitle">📹 ລະບົບສົ່ງວິດີໂອຖ່າຍສົດ</h2>
-    <div class="nav-btns">
-      <span id="langSwitcher"></span>
-      <button id="btnNavUser" class="active" onclick="switchTab('user')" data-i18n="navUser">ສົ່ງງານ</button>
-      <button id="btnNavScores" onclick="switchTab('scores')" data-i18n="navScores">ກວດຄະແນນ</button>
-      <button id="btnNavAdmin" class="hidden" onclick="switchTab('admin')" data-i18n="navAdmin">ແອັດມິນ</button>
-    </div>
+    <div class="nav-btns" style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+  <span id="langSwitcher"></span>
+  <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px;">
+    <button id="btnNavUser" class="active" onclick="switchTab('user')" data-i18n="navUser">ສົ່ງງານ</button>
+    <button id="btnNavScores" onclick="switchTab('scores')" data-i18n="navScores">ກວດຄະແນນ</button>
+    <button id="btnNavAdmin" class="hidden" onclick="switchTab('admin')" data-i18n="navAdmin">ແອັດມິນ</button>
   </div>
+</div>
+
 
   <div class="container">
 
