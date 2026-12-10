@@ -3,7 +3,6 @@
 export const DEFAULT_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyftey_CiIuPDmKkeSq_pfLVdRW9ASqXi-ELEODDQXdyr3x1cgQ9zDnpXETi4GYXVtGMw/exec";
 
-
 const DEFAULT_API_URL = DEFAULT_SCRIPT_URL;
 
 export const SUBMISSION_STATUS = Object.freeze({
@@ -107,11 +106,10 @@ export function createAssignmentClient({
     return res.json();
   }
 
-  // ສົ່ງ action ໄປຫາ Google Apps Script (doPost)
+  // ສົ່ງ action ໄປຫາ Google Apps Script (doPost) ແບບບໍ່ມີ custom headers ເພື່ອຫຼີກລ່ຽງ CORS preflight
   async function postAction(action, payload = {}) {
     const res = await fetch(String(targetUrl), {
       method: "POST",
-      headers: buildHeaders({}, true),
       body: JSON.stringify({ action, ...payload })
     });
 
