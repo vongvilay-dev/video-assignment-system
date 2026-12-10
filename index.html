@@ -1,9 +1,9 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="lo">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="pageTitle">ລະບົບສົ່ງວິດີໂອຖ່າຍສົດ ແລະ ກວດຄະແນນtitle>
+  <title data-i18n="pageTitle">ລະບົບສົ່ງວິດີໂອຖ່າຍສົດ ແລະ ກວດຄະແນນ</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; font-family: 'Noto Sans Lao', sans-serif; }
@@ -184,233 +184,233 @@
     .alert { padding: 12px; border-radius: 8px; margin-top: 15px; font-weight: 600; text-align: center; }
     .alert-success { background: #dcfce7; color: #166534; }
     .alert-error { background: #fee2e2; color: #991b1b; }
-  style>
-head>
+  </style>
+</head>
 <body>
 
-  -- Navbar -->
+  <!-- Navbar -->
   <div class="navbar">
-    <h2 data-i18n="navTitle">📹 ລະບົບສົ່ງວິດີໂອຖ່າຍສົດh2>
+    <h2 data-i18n="navTitle">📹 ລະບົບສົ່ງວິດີໂອຖ່າຍສົດ</h2>
     <div class="nav-btns">
-      <span id="langSwitcher">span>
-      <button id="btnNavUser" class="active" onclick="switchTab('user')" data-i18n="navUser">ສົ່ງງານbutton>
-      <button id="btnNavScores" onclick="switchTab('scores')" data-i18n="navScores">ກວດຄະແນນbutton>
-      <button id="btnNavAdmin" class="hidden" onclick="switchTab('admin')" data-i18n="navAdmin">ແອັດມິນbutton>
-    div>
-  div>
+      <span id="langSwitcher"></span>
+      <button id="btnNavUser" class="active" onclick="switchTab('user')" data-i18n="navUser">ສົ່ງງານ</button>
+      <button id="btnNavScores" onclick="switchTab('scores')" data-i18n="navScores">ກວດຄະແນນ</button>
+      <button id="btnNavAdmin" class="hidden" onclick="switchTab('admin')" data-i18n="navAdmin">ແອັດມິນ</button>
+    </div>
+  </div>
 
   <div class="container">
 
-    -- ==================== ໜ້າ USER ສົ່ງງານ ==================== -->
+    <!-- ==================== ໜ້າ USER ສົ່ງງານ ==================== -->
     <div id="userSection">
       <div id="blockedView" class="blocked-card hidden">
-        <h3 data-i18n="blockedTitle">⛔ ບໍ່ອະນຸຍາດໃຫ້ສົ່ງງານໃນອຸປະກອນ ຫຼື ບາວເຊີນີ້h3>
-        <p id="blockedReason" style="font-weight: 600;">p>
+        <h3 data-i18n="blockedTitle">⛔ ບໍ່ອະນຸຍາດໃຫ້ສົ່ງງານໃນອຸປະກອນ ຫຼື ບາວເຊີນີ້</h3>
+        <p id="blockedReason" style="font-weight: 600;"></p>
         <p style="font-size: 0.92rem; margin-bottom: 0;" data-i18n="blockedHelp" data-i18n-html="true">
-          ກະລຸນາເປີດລິ້ງນີ້ຜ່ານ <strong>ມືຖື ຫຼື ແທັບເລັດstrong> ໂດຍໃຊ້ <strong>Chrome, Safari, Edge, Firefox ຫຼື Samsung Internetstrong> (ຫ້າມເປີດຜ່ານບາວເຊີໃນແອັບ Facebook, Line, TikTok, Instagram, Zalo).
-        p>
-      div>
+          ກະລຸນາເປີດລິ້ງນີ້ຜ່ານ <strong>ມືຖື ຫຼື ແທັບເລັດ</strong> ໂດຍໃຊ້ <strong>Chrome, Safari, Edge, Firefox ຫຼື Samsung Internet</strong> (ຫ້າມເປີດຜ່ານບາວເຊີໃນແອັບ Facebook, Line, TikTok, Instagram, Zalo).
+        </p>
+      </div>
 
       <div id="userFormCard" class="card">
-        <h3 data-i18n="formHeading">📤 ຟອມສົ່ງວິດີໂອງານ (ຖ່າຍສົດເທົ່ານັ້ນ)h3>
+        <h3 data-i18n="formHeading">📤 ຟອມສົ່ງວິດີໂອງານ (ຖ່າຍສົດເທົ່ານັ້ນ)</h3>
 
         <div class="rule-box">
-          <strong data-i18n="rulesTitle">ກົດການສົ່ງງານ:strong>
+          <strong data-i18n="rulesTitle">ກົດການສົ່ງງານ:</strong>
           <ul>
-            <li data-i18n="ruleRoom" data-i18n-html="true">ຊ່ອງ <strong>ຫ້ອງstrong> ຕ້ອງເປັນ <strong>ຕົວເລກເທົ່ານັ້ນstrong> (ເຊັ່ນ: 104, 105, 108).li>
-            <li data-i18n="ruleLiveOnly" data-i18n-html="true">ຕ້ອງເປັນ <strong>ວິດີໂອຖ່າຍສົດຜ່ານກ້ອງເທົ່ານັ້ນstrong> (ບໍ່ສາມາດເລືອກໄຟລ໌ເກົ່າຈາກເຄື່ອງໄດ້).li>
-            <li data-i18n="ruleMaxDuration" data-i18n-html="true">ຖ່າຍໄດ້ຍາວສຸດ <strong>2 ນາທີ (02:00)strong> ຕໍ່ 1 ຄັ້ງ.li>
-            <li data-i18n="ruleWeeklyQuota" data-i18n-html="true"><strong>1 ຫ້ອງ ສົ່ງໄດ້ 1 ຄັ້ງຕໍ່ອາທິດstrong> ນອກຈາກໄດ້ຮັບສິດເພີ່ມຈາກແອັດມິນ.li>
-            <li data-i18n="ruleDevice" data-i18n-html="true">ອະນຸຍາດສະເພາະ <strong>ມືຖື / ແທັບເລັດstrong> ຜ່ານ <strong>ບາວເຊີມາດຕະຖານstrong>.li>
-          ul>
-        div>
+            <li data-i18n="ruleRoom" data-i18n-html="true">ຊ່ອງ <strong>ຫ້ອງ</strong> ຕ້ອງເປັນ <strong>ຕົວເລກເທົ່ານັ້ນ</strong> (ເຊັ່ນ: 104, 105, 108).</li>
+            <li data-i18n="ruleLiveOnly" data-i18n-html="true">ຕ້ອງເປັນ <strong>ວິດີໂອຖ່າຍສົດຜ່ານກ້ອງເທົ່ານັ້ນ</strong> (ບໍ່ສາມາດເລືອກໄຟລ໌ເກົ່າຈາກເຄື່ອງໄດ້).</li>
+            <li data-i18n="ruleMaxDuration" data-i18n-html="true">ຖ່າຍໄດ້ຍາວສຸດ <strong>2 ນາທີ (02:00)</strong> ຕໍ່ 1 ຄັ້ງ.</li>
+            <li data-i18n="ruleWeeklyQuota" data-i18n-html="true"><strong>1 ຫ້ອງ ສົ່ງໄດ້ 1 ຄັ້ງຕໍ່ອາທິດ</strong> ນອກຈາກໄດ້ຮັບສິດເພີ່ມຈາກແອັດມິນ.</li>
+            <li data-i18n="ruleDevice" data-i18n-html="true">ອະນຸຍາດສະເພາະ <strong>ມືຖື / ແທັບເລັດ</strong> ຜ່ານ <strong>ບາວເຊີມາດຕະຖານ</strong>.</li>
+          </ul>
+        </div>
 
-        <div id="quotaNotice" class="quota-warn hidden">div>
+        <div id="quotaNotice" class="quota-warn hidden"></div>
 
         <form id="uploadForm">
           <div class="form-group">
-            <label data-i18n="roomLabel">ເລກຫ້ອງ (ຕົວເລກເທົ່ານັ້ນ):label>
+            <label data-i18n="roomLabel">ເລກຫ້ອງ (ຕົວເລກເທົ່ານັ້ນ):</label>
             <input type="text" id="senderName" inputmode="numeric" pattern="[0-9]+" placeholder="ຕົວຢ່າງ: 105" data-i18n-placeholder="roomPlaceholder" oninput="enforceDigitsOnly(this)" onblur="verifyWeeklyQuota()" required>
-          div>
+          </div>
 
           <div class="form-group">
-            <label data-i18n="taskTitleLabel">ຫົວຂໍ້ງານ / ລາຍລະອຽດ:label>
+            <label data-i18n="taskTitleLabel">ຫົວຂໍ້ງານ / ລາຍລະອຽດ:</label>
             <input type="text" id="taskTitle" placeholder="ຕົວຢ່າງ: ວິດີໂອອະນາໄມປະຈຳອາທິດ" data-i18n-placeholder="taskTitlePlaceholder" required>
-          div>
+          </div>
 
           <div class="form-group">
-            <label data-i18n="videoLabel">ວິດີໂອຖ່າຍສົດ (ຍາວສຸດ 2 ນາທີ):label>
+            <label data-i18n="videoLabel">ວິດີໂອຖ່າຍສົດ (ຍາວສຸດ 2 ນາທີ):</label>
 
             <button type="button" id="btnOpenCamera" class="btn-open-camera" onclick="openFullscreenCamera()" data-i18n="btnOpenCamera">
               🎥 ຖ່າຍວິດີໂອ
-            button>
+            </button>
 
             <div id="attachedVideoBox" class="attached-box hidden">
               <div style="font-weight: 700; color: #166534; margin-bottom: 6px;">
-                <span data-i18n="attachedLabel">✅ ແນບວິດີໂອຖ່າຍສົດແລ້ວspan> (<span id="attachedSizeLabel">0 MBspan>)
-              div>
-              <video id="attachedVideoPreview" controls playsinline>video>
+                <span data-i18n="attachedLabel">✅ ແນບວິດີໂອຖ່າຍສົດແລ້ວ</span> (<span id="attachedSizeLabel">0 MB</span>)
+              </div>
+              <video id="attachedVideoPreview" controls playsinline></video>
               <div class="attached-actions">
-                <button type="button" class="cam-btn btn-retake" onclick="openFullscreenCamera()" data-i18n="btnRetakeAttached">🔄 ຖ່າຍໃໝ່button>
-                <button type="button" class="cam-btn btn-delete" style="margin-top:0;" onclick="clearAttachedVideo()" data-i18n="btnDeleteAttached">🗑 ລົບວິດີໂອbutton>
-              div>
-            div>
+                <button type="button" class="cam-btn btn-retake" onclick="openFullscreenCamera()" data-i18n="btnRetakeAttached">🔄 ຖ່າຍໃໝ່</button>
+                <button type="button" class="cam-btn btn-delete" style="margin-top:0;" onclick="clearAttachedVideo()" data-i18n="btnDeleteAttached">🗑 ລົບວິດີໂອ</button>
+              </div>
+            </div>
 
             <div id="fallbackCaptureBox" class="hidden" style="margin-top: 10px;">
               <input type="file" id="videoFileFallback" accept="video/*" capture="environment">
-            div>
-          div>
+            </div>
+          </div>
 
-          <button type="submit" id="submitBtn" class="btn-primary" data-i18n="btnSubmit">ສົ່ງວິດີໂອຖ່າຍສົດbutton>
-        form>
-        <div id="userStatus">div>
-      div>
-    div>
+          <button type="submit" id="submitBtn" class="btn-primary" data-i18n="btnSubmit">ສົ່ງວິດີໂອຖ່າຍສົດ</button>
+        </form>
+        <div id="userStatus"></div>
+      </div>
+    </div>
 
-    -- ==================== ໂໝດຖ່າຍວິດີໂອເຕັມຈໍ ==================== -->
+    <!-- ==================== ໂໝດຖ່າຍວິດີໂອເຕັມຈໍ ==================== -->
     <div id="fullscreenCameraModal" class="fullscreen-camera hidden">
       <div class="fs-top-bar">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span id="recIndicator" class="rec-badge hidden"><span data-i18n="camLiveBadge">● ກຳລັງຖ່າຍສົດspan> <span id="recTimer">00:00span> / 02:00span>
+          <span id="recIndicator" class="rec-badge hidden"><span data-i18n="camLiveBadge">● ກຳລັງຖ່າຍສົດ</span> <span id="recTimer">00:00</span> / 02:00</span>
           <span id="cameraModeBadge" style="font-size:0.85rem; background:rgba(255,255,255,0.15); padding:4px 10px; border-radius:999px;" data-i18n="camBack">
             ກ້ອງຫຼັງ
-          span>
-        div>
+          </span>
+        </div>
 
         <div style="display:flex; gap:8px;">
           <button type="button" id="btnSwitchCamera" class="fs-btn-icon hidden" onclick="switchCameraFacing()" data-i18n="btnSwitchCamera">
             🔄 ສະຫຼັບກ້ອງ
-          button>
+          </button>
           <button type="button" id="btnCloseCamera" class="fs-btn-icon" onclick="closeFullscreenCamera()" data-i18n="btnCloseCamera">
             ✕ ປິດ
-          button>
-        div>
-      div>
+          </button>
+        </div>
+      </div>
 
       <div class="fs-stage">
-        <video id="cameraPreview" autoplay playsinline muted>video>
-        <video id="recordedPreview" class="hidden" controls playsinline>video>
-      div>
+        <video id="cameraPreview" autoplay playsinline muted></video>
+        <video id="recordedPreview" class="hidden" controls playsinline></video>
+      </div>
 
       <div class="fs-controls">
         <button type="button" id="btnStartRec" class="cam-btn btn-rec" onclick="startRecording()" data-i18n="btnStartRec">
           🎥 ເລີ່ມຖ່າຍສົດ (ສຸດ 2 ນາທີ)
-        button>
+        </button>
         <button type="button" id="btnStopRec" class="cam-btn btn-stop hidden" onclick="stopRecording()" data-i18n="btnStopRec">
           ⏹ ຢຸດຖ່າຍ
-        button>
+        </button>
         <button type="button" id="btnRetake" class="cam-btn btn-retake hidden" onclick="retakeVideo()" data-i18n="btnRetake">
           🔄 ຖ່າຍໃໝ່
-        button>
+        </button>
         <button type="button" id="btnUseVideo" class="cam-btn btn-use hidden" onclick="confirmUseRecordedVideo()" data-i18n="btnUseVideo">
           ✅ ໃຊ້ວິດີໂອນີ້
-        button>
-      div>
-    div>
+        </button>
+      </div>
+    </div>
 
-    -- ==================== ໜ້າ USER ກວດເບິ່ງຄະແນນ ==================== -->
+    <!-- ==================== ໜ້າ USER ກວດເບິ່ງຄະແນນ ==================== -->
     <div id="userScoreSection" class="card hidden">
-      <h3 data-i18n="scoreHeading">📊 ກວດເບິ່ງຄະແນນ (ທຸກອາທິດ / ທຸກເດືອນ / ທຸກປີ)h3>
+      <h3 data-i18n="scoreHeading">📊 ກວດເບິ່ງຄະແນນ (ທຸກອາທິດ / ທຸກເດືອນ / ທຸກປີ)</h3>
 
       <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end;">
         <div class="form-group" style="flex: 1; min-width: 180px; margin-bottom: 0;">
-          <label data-i18n="checkRoomLabel">ປ້ອນເລກຫ້ອງຂອງເຈົ້າ (ຕົວເລກ):label>
+          <label data-i18n="checkRoomLabel">ປ້ອນເລກຫ້ອງຂອງເຈົ້າ (ຕົວເລກ):</label>
           <input type="text" id="checkRoomInput" inputmode="numeric" pattern="[0-9]+" placeholder="ຕົວຢ່າງ: 105" data-i18n-placeholder="roomPlaceholder" oninput="enforceDigitsOnly(this)">
-        div>
-        <button onclick="fetchUserScores()" id="btnCheckScores" class="btn-primary" style="width: auto; padding: 11px 20px;" data-i18n="btnCheckScores">🔍 ກວດເບິ່ງຄະແນນbutton>
-      div>
+        </div>
+        <button onclick="fetchUserScores()" id="btnCheckScores" class="btn-primary" style="width: auto; padding: 11px 20px;" data-i18n="btnCheckScores">🔍 ກວດເບິ່ງຄະແນນ</button>
+      </div>
 
-      <div id="userScoreStatus">div>
+      <div id="userScoreStatus"></div>
 
       <div id="userScoreResultArea" class="hidden" style="margin-top: 18px;">
         <div class="period-tabs">
-          <button type="button" id="btnPeriodWeek" class="period-tab-btn active" onclick="setScorePeriod('week')" data-i18n="btnPeriodWeek">ສະຫຼຸບທຸກອາທິດbutton>
-          <button type="button" id="btnPeriodMonth" class="period-tab-btn" onclick="setScorePeriod('month')" data-i18n="btnPeriodMonth">ສະຫຼຸບທຸກເດືອນbutton>
-          <button type="button" id="btnPeriodYear" class="period-tab-btn" onclick="setScorePeriod('year')" data-i18n="btnPeriodYear">ສະຫຼຸບທຸກປີbutton>
-        div>
+          <button type="button" id="btnPeriodWeek" class="period-tab-btn active" onclick="setScorePeriod('week')" data-i18n="btnPeriodWeek">ສະຫຼຸບທຸກອາທິດ</button>
+          <button type="button" id="btnPeriodMonth" class="period-tab-btn" onclick="setScorePeriod('month')" data-i18n="btnPeriodMonth">ສະຫຼຸບທຸກເດືອນ</button>
+          <button type="button" id="btnPeriodYear" class="period-tab-btn" onclick="setScorePeriod('year')" data-i18n="btnPeriodYear">ສະຫຼຸບທຸກປີ</button>
+        </div>
 
         <div class="week-filter-bar">
-          <label style="margin:0;" data-i18n="selectPeriodLabel">ເລືອກຊ່ວງເວລາ:label>
+          <label style="margin:0;" data-i18n="selectPeriodLabel">ເລືອກຊ່ວງເວລາ:</label>
           <select id="userPeriodSelect" style="width: auto; min-width: 200px;" onchange="renderUserScoreView()">
-            <option value="ALL" data-i18n="optionAll">ທັງໝົດoption>
-          select>
-        div>
+            <option value="ALL" data-i18n="optionAll">ທັງໝົດ</option>
+          </select>
+        </div>
 
-        <div id="userPeriodSummaryGrid" class="week-summary-grid">div>
+        <div id="userPeriodSummaryGrid" class="week-summary-grid"></div>
 
         <div class="table-responsive">
           <table>
             <thead>
               <tr>
-                <th data-i18n="thWeek">ອາທິດth>
-                <th data-i18n="thMonth">ເດືອນth>
-                <th data-i18n="thYear">ປີth>
-                <th data-i18n="thTimestamp">ວັນທີ/ເວລາth>
-                <th data-i18n="thTaskTitle">ຫົວຂໍ້ງານth>
-                <th data-i18n="thStatus">ສະຖານະth>
-                <th data-i18n="thScore">ຄະແນນth>
-                <th data-i18n="thRemark">ໝາຍເຫດth>
-              tr>
-            thead>
-            <tbody id="userScoreTableBody">tbody>
-          table>
-        div>
-      div>
-    div>
+                <th data-i18n="thWeek">ອາທິດ</th>
+                <th data-i18n="thMonth">ເດືອນ</th>
+                <th data-i18n="thYear">ປີ</th>
+                <th data-i18n="thTimestamp">ວັນທີ/ເວລາ</th>
+                <th data-i18n="thTaskTitle">ຫົວຂໍ້ງານ</th>
+                <th data-i18n="thStatus">ສະຖານະ</th>
+                <th data-i18n="thScore">ຄະແນນ</th>
+                <th data-i18n="thRemark">ໝາຍເຫດ</th>
+              </tr>
+            </thead>
+            <tbody id="userScoreTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
 
-    -- ==================== ໜ້າ ADMIN LOGIN ==================== -->
+    <!-- ==================== ໜ້າ ADMIN LOGIN ==================== -->
     <div id="adminLoginSection" class="card hidden">
-      <h3 data-i18n="adminLoginHeading">🔐 ເຂົ້າສູ່ລະບົບແອັດມິນh3>
+      <h3 data-i18n="adminLoginHeading">🔐 ເຂົ້າສູ່ລະບົບແອັດມິນ</h3>
       <div class="form-group">
-        <label data-i18n="adminPassLabel">ລະຫັດຜ່ານແອັດມິນ:label>
+        <label data-i18n="adminPassLabel">ລະຫັດຜ່ານແອັດມິນ:</label>
         <input type="password" id="adminPasswordInput" placeholder="ປ້ອນລະຫັດຜ່ານ..." data-i18n-placeholder="adminPassPlaceholder">
-      div>
-      <button onclick="loginAdmin()" class="btn-primary" data-i18n="btnLogin">ເຂົ້າສູ່ລະບົບbutton>
-      <div id="loginStatus">div>
-    div>
+      </div>
+      <button onclick="loginAdmin()" class="btn-primary" data-i18n="btnLogin">ເຂົ້າສູ່ລະບົບ</button>
+      <div id="loginStatus"></div>
+    </div>
 
-    -- ==================== ໜ້າ ADMIN DASHBOARD ==================== -->
+    <!-- ==================== ໜ້າ ADMIN DASHBOARD ==================== -->
     <div id="adminDashboardSection" class="card hidden">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-        <h3 style="border:none; margin:0;" data-i18n="adminDashHeading">📋 ສະຫຼຸບລາຍອາທິດ ແລະ ລາຍການສົ່ງວິດີໂອh3>
+        <h3 style="border:none; margin:0;" data-i18n="adminDashHeading">📋 ສະຫຼຸບລາຍອາທິດ ແລະ ລາຍການສົ່ງວິດີໂອ</h3>
         <div>
-          <button onclick="loadAdminData()" style="padding: 6px 12px; cursor:pointer;" data-i18n="btnReload">🔄 ໂຫຼດໃໝ່button>
-          <button onclick="logoutAdmin()" style="padding: 6px 12px; background:#ef4444; color:white; border:none; border-radius:5px; cursor:pointer;" data-i18n="btnLogout">ອອກຈາກລະບົບbutton>
-        div>
-      div>
+          <button onclick="loadAdminData()" style="padding: 6px 12px; cursor:pointer;" data-i18n="btnReload">🔄 ໂຫຼດໃໝ່</button>
+          <button onclick="logoutAdmin()" style="padding: 6px 12px; background:#ef4444; color:white; border:none; border-radius:5px; cursor:pointer;" data-i18n="btnLogout">ອອກຈາກລະບົບ</button>
+        </div>
+      </div>
 
       <div class="week-filter-bar">
-        <label style="margin:0;" data-i18n="selectWeekLabel">ເລືອກອາທິດ:label>
+        <label style="margin:0;" data-i18n="selectWeekLabel">ເລືອກອາທິດ:</label>
         <select id="weekFilterSelect" style="width: auto; min-width: 200px;" onchange="renderWeeklyView()">
-          <option value="ALL" data-i18n="allWeeksOption">ທຸກອາທິດoption>
-        select>
-      div>
+          <option value="ALL" data-i18n="allWeeksOption">ທຸກອາທິດ</option>
+        </select>
+      </div>
 
-      <div id="weekSummaryGrid" class="week-summary-grid">div>
+      <div id="weekSummaryGrid" class="week-summary-grid"></div>
 
-      <div id="adminLoading" style="text-align:center; padding:20px;" data-i18n="loadingData">ກຳລັງໂຫຼດຂໍ້ມູນ...div>
+      <div id="adminLoading" style="text-align:center; padding:20px;" data-i18n="loadingData">ກຳລັງໂຫຼດຂໍ້ມູນ...</div>
 
       <div class="table-responsive">
         <table id="dataTable" class="hidden">
           <thead>
             <tr>
-              <th data-i18n="thWeek">ອາທິດth>
-              <th data-i18n="thTimestamp">ວັນທີ/ເວລາth>
-              <th data-i18n="thRoom">ເລກຫ້ອງth>
-              <th data-i18n="thTaskTitle">ຫົວຂໍ້ງານth>
-              <th data-i18n="thVideo">ວິດີໂອth>
-              <th data-i18n="thStatus">ສະຖານະth>
-              <th data-i18n="thScore">ຄະແນນth>
-              <th data-i18n="thRemark">ໝາຍເຫດth>
-              <th data-i18n="thActions">ຈັດການ / ສິດ / ລົບth>
-            tr>
-          thead>
-          <tbody id="tableBody">tbody>
-        table>
-      div>
-    div>
+              <th data-i18n="thWeek">ອາທິດ</th>
+              <th data-i18n="thTimestamp">ວັນທີ/ເວລາ</th>
+              <th data-i18n="thRoom">ເລກຫ້ອງ</th>
+              <th data-i18n="thTaskTitle">ຫົວຂໍ້ງານ</th>
+              <th data-i18n="thVideo">ວິດີໂອ</th>
+              <th data-i18n="thStatus">ສະຖານະ</th>
+              <th data-i18n="thScore">ຄະແນນ</th>
+              <th data-i18n="thRemark">ໝາຍເຫດ</th>
+              <th data-i18n="thActions">ຈັດການ / ສິດ / ລົບ</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
 
-  div>
+  </div>
 
   <script type="module">
     import { createAssignmentClient, DEFAULT_SCRIPT_URL } from "./assignmentClient.js";
@@ -532,7 +532,7 @@ head>
       const btn = document.getElementById("btnCheckScores");
 
       if (!isValidRoomNumber(roomNumber)) {
-        statusDiv.innerHTML = `<div class="alert alert-error">${t("errDigitsOnly")}div>`;
+        statusDiv.innerHTML = `<div class="alert alert-error">${t("errDigitsOnly")}</div>`;
         resultArea.classList.add("hidden");
         return;
       }
@@ -546,7 +546,7 @@ head>
           if (res.status === "success") {
             userScoreRecords = res.data || [];
             if (userScoreRecords.length === 0) {
-              statusDiv.innerHTML = `<div class="alert alert-error">ℹ️ ${t("noScoreHistory")} ${roomNumber}.div>`;
+              statusDiv.innerHTML = `<div class="alert alert-error">ℹ️ ${t("noScoreHistory")} ${roomNumber}.</div>`;
               resultArea.classList.add("hidden");
             } else {
               resultArea.classList.remove("hidden");
@@ -554,12 +554,12 @@ head>
               renderUserScoreView();
             }
           } else {
-            statusDiv.innerHTML = `<div class="alert alert-error">❌ ${res.message}div>`;
+            statusDiv.innerHTML = `<div class="alert alert-error">❌ ${res.message}</div>`;
             resultArea.classList.add("hidden");
           }
         })
         .catch(() => {
-          statusDiv.innerHTML = `<div class="alert alert-error">${t("errFetchScores")}div>`;
+          statusDiv.innerHTML = `<div class="alert alert-error">${t("errFetchScores")}</div>`;
         })
         .finally(() => {
           btn.disabled = false;
@@ -593,7 +593,7 @@ head>
           ? t("periodYearPrefix")
           : t("periodWeekPrefix");
 
-      select.innerHTML = `<option value="ALL">${t("optionAll")} (${userScoreRecords.length})option>`;
+      select.innerHTML = `<option value="ALL">${t("optionAll")} (${userScoreRecords.length})</option>`;
       keys.forEach(k => {
         const count = userScoreRecords.filter(r => getRecordPeriodKey(r, currentScorePeriod) === k).length;
         const opt = document.createElement("option");
@@ -642,11 +642,11 @@ head>
           renderUserScoreView();
         };
         box.innerHTML = `
-          <div class="week-title">📌 ${labelPrefix} ${g.key}div>
+          <div class="week-title">📌 ${labelPrefix} ${g.key}</div>
           <div class="week-meta">
-            ${t("summarySubmittedTimes")} <strong>${g.count}strong> ${t("summaryTimesUnit")}<br>
-            ${t("summaryTotalScore")} <strong>${totalScore}strong> | ${t("summaryAvgScore")} <strong>${avg}strong>
-          div>
+            ${t("summarySubmittedTimes")} <strong>${g.count}</strong> ${t("summaryTimesUnit")}<br>
+            ${t("summaryTotalScore")} <strong>${totalScore}</strong> | ${t("summaryAvgScore")} <strong>${avg}</strong>
+          </div>
         `;
         summaryGrid.appendChild(box);
       });
@@ -660,17 +660,17 @@ head>
         const isChecked = item.status === "ກວດແລ້ວ" || item.status === "Graded";
         const badgeClass = isChecked ? "badge-done" : "badge-wait";
         const statusLabel = isChecked ? t("statusChecked") : t("statusWaiting");
-        const scoreText = (item.score !== "" && item.score !== null && item.score !== undefined) ? `<strong>${item.score}strong>` : "-";
+        const scoreText = (item.score !== "" && item.score !== null && item.score !== undefined) ? `<strong>${item.score}</strong>` : "-";
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><span class="badge badge-week">${item.weekKey}span>td>
-          <td>${item.monthKey}td>
-          <td>${item.yearKey}td>
-          <td>${item.timestamp}td>
-          <td>${item.taskTitle}td>
-          <td><span class="badge ${badgeClass}">${statusLabel}span>td>
-          <td>${scoreText}td>
-          <td>${item.remark || "-"}td>
+          <td><span class="badge badge-week">${item.weekKey}</span></td>
+          <td>${item.monthKey}</td>
+          <td>${item.yearKey}</td>
+          <td>${item.timestamp}</td>
+          <td>${item.taskTitle}</td>
+          <td><span class="badge ${badgeClass}">${statusLabel}</span></td>
+          <td>${scoreText}</td>
+          <td>${item.remark || "-"}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -1008,7 +1008,7 @@ head>
       const statusDiv = document.getElementById('userStatus');
 
       if (!isValidRoomNumber(roomNumber)) {
-        statusDiv.innerHTML = `<div class="alert alert-error">${t("errDigitsOnly")}div>`;
+        statusDiv.innerHTML = `<div class="alert alert-error">${t("errDigitsOnly")}</div>`;
         return;
       }
 
@@ -1021,7 +1021,7 @@ head>
 
       if (!useFallbackCapture) {
         if (!confirmedVideoBlob) {
-          statusDiv.innerHTML = `<div class="alert alert-error">${t("errNeedRecord")}div>`;
+          statusDiv.innerHTML = `<div class="alert alert-error">${t("errNeedRecord")}</div>`;
           return;
         }
         videoToUpload = confirmedVideoBlob;
@@ -1032,7 +1032,7 @@ head>
         const fileInput = document.getElementById('videoFileFallback');
         const file = fileInput.files[0];
         if (!file) {
-          statusDiv.innerHTML = `<div class="alert alert-error">${t("errNeedFallbackVideo")}div>`;
+          statusDiv.innerHTML = `<div class="alert alert-error">${t("errNeedFallbackVideo")}</div>`;
           return;
         }
         videoToUpload = file;
@@ -1041,7 +1041,7 @@ head>
       }
 
       if (videoToUpload.size > 15 * 1024 * 1024) {
-        statusDiv.innerHTML = `<div class="alert alert-error">${t("errFileTooLarge")}div>`;
+        statusDiv.innerHTML = `<div class="alert alert-error">${t("errFileTooLarge")}</div>`;
         return;
       }
 
@@ -1061,16 +1061,16 @@ head>
         })
         .then(data => {
           if (data.status === "success") {
-            statusDiv.innerHTML = `<div class="alert alert-success">✅ ${data.message}div>`;
+            statusDiv.innerHTML = `<div class="alert alert-success">✅ ${data.message}</div>`;
             document.getElementById('uploadForm').reset();
             clearAttachedVideo();
             verifyWeeklyQuota();
           } else {
-            statusDiv.innerHTML = `<div class="alert alert-error">❌ ${data.message}div>`;
+            statusDiv.innerHTML = `<div class="alert alert-error">❌ ${data.message}</div>`;
           }
         })
         .catch((err) => {
-          statusDiv.innerHTML = `<div class="alert alert-error">${err.message || t("errServerConnect")}div>`;
+          statusDiv.innerHTML = `<div class="alert alert-error">${err.message || t("errServerConnect")}</div>`;
         })
         .finally(() => {
           submitBtn.disabled = false;
@@ -1090,7 +1090,7 @@ head>
         document.getElementById('adminDashboardSection').classList.remove('hidden');
         loadAdminData();
       } else {
-        loginStatus.innerHTML = `<div class="alert alert-error">${t("errWrongPass")}div>`;
+        loginStatus.innerHTML = `<div class="alert alert-error">${t("errWrongPass")}</div>`;
       }
     }
 
@@ -1129,7 +1129,7 @@ head>
       const prevValue = select.value || "ALL";
       const weeks = Array.from(new Set(rows.map(r => r.weekKey || t("unspecifiedWeek"))));
 
-      select.innerHTML = `<option value="ALL">${t("allWeeksOption")} (${rows.length})option>`;
+      select.innerHTML = `<option value="ALL">${t("allWeeksOption")} (${rows.length})</option>`;
       weeks.forEach(w => {
         const count = rows.filter(r => r.weekKey === w).length;
         const opt = document.createElement("option");
@@ -1176,11 +1176,11 @@ head>
           renderWeeklyView();
         };
         box.innerHTML = `
-          <div class="week-title">🗓 ${t("periodWeekPrefix")} ${g.week}div>
+          <div class="week-title">🗓 ${t("periodWeekPrefix")} ${g.week}</div>
           <div class="week-meta">
-            ${t("summarySubmittedTimes")} <strong>${g.total}strong> ${t("summaryTimesUnit")} (${g.rooms.size} ${t("roomsUnit")})<br>
-            ${t("checkedLabel")} <strong>${g.checked}strong> / ${g.total} | ${t("avgScoreLabel")} <strong>${avg}strong>
-          div>
+            ${t("summarySubmittedTimes")} <strong>${g.total}</strong> ${t("summaryTimesUnit")} (${g.rooms.size} ${t("roomsUnit")})<br>
+            ${t("checkedLabel")} <strong>${g.checked}</strong> / ${g.total} | ${t("avgScoreLabel")} <strong>${avg}</strong>
+          </div>
         `;
         summaryGrid.appendChild(box);
       });
@@ -1198,21 +1198,21 @@ head>
         const safeRoom = String(item.senderName).replace(/'/g, "");
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td><span class="badge badge-week">${item.weekKey}span>td>
-          <td>${item.timestamp}td>
-          <td><strong>${item.senderName}strong>td>
-          <td>${item.taskTitle}td>
-          <td><a href="${item.videoUrl}" target="_blank" class="video-link">${t("watchVideo")}a>td>
-          <td><span class="badge ${badgeClass}">${statusLabel}span>td>
-          <td><input type="number" id="score_${item.rowIndex}" value="${item.score}" style="width:65px;" placeholder="${t("scorePlaceholder")}">td>
-          <td><input type="text" id="remark_${item.rowIndex}" value="${item.remark}" style="width:120px;" placeholder="${t("remarkPlaceholder")}">td>
+          <td><span class="badge badge-week">${item.weekKey}</span></td>
+          <td>${item.timestamp}</td>
+          <td><strong>${item.senderName}</strong></td>
+          <td>${item.taskTitle}</td>
+          <td><a href="${item.videoUrl}" target="_blank" class="video-link">${t("watchVideo")}</a></td>
+          <td><span class="badge ${badgeClass}">${statusLabel}</span></td>
+          <td><input type="number" id="score_${item.rowIndex}" value="${item.score}" style="width:65px;" placeholder="${t("scorePlaceholder")}"></td>
+          <td><input type="text" id="remark_${item.rowIndex}" value="${item.remark}" style="width:120px;" placeholder="${t("remarkPlaceholder")}"></td>
           <td>
-            <button class="btn-save" onclick="saveGrade(${item.rowIndex}, this)">${t("btnSave")}button><br>
+            <button class="btn-save" onclick="saveGrade(${item.rowIndex}, this)">${t("btnSave")}</button><br>
             <button class="btn-grant" ${hasGranted ? "disabled" : ""} onclick="grantExtra(${item.rowIndex}, this)">
               ${hasGranted ? t("btnGranted") : t("btnGrantExtra")}
-            button><br>
-            <button class="btn-delete" onclick="deleteSubmission(${item.rowIndex}, '${safeRoom}', this)">${t("btnDeleteItem")}button>
-          td>
+            </button><br>
+            <button class="btn-delete" onclick="deleteSubmission(${item.rowIndex}, '${safeRoom}', this)">${t("btnDeleteItem")}</button>
+          </td>
         `;
         tbody.appendChild(tr);
       });
@@ -1358,6 +1358,6 @@ head>
       refreshAllTranslatedUI();
       switchTab('user');
     });
-  script>
-body>
-html>
+  </script>
+</body>
+</html>
