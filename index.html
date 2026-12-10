@@ -44,28 +44,69 @@
     .btn-primary:hover { background: #1d4ed8; }
     .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
 
-    /* Live Camera Box */
-    .camera-box {
-      background: #0f172a; border-radius: 10px; padding: 12px; color: white; margin-top: 10px;
+    /* Trigger Button & Attached Preview */
+    .btn-open-camera {
+      background: #0f172a; color: white; border: 2px dashed #2563eb;
+      padding: 14px 18px; border-radius: 10px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    video {
-      width: 100%; max-height: 360px; border-radius: 8px; background: #000; display: block;
+    .btn-open-camera:hover { background: #1e293b; }
+
+    .attached-box {
+      margin-top: 10px; background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 10px; padding: 12px;
     }
-    .cam-controls {
-      display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;
+    .attached-box video {
+      width: 100%; max-height: 240px; border-radius: 8px; background: #000; display: block;
+    }
+    .attached-actions {
+      display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;
+    }
+
+    /* Fullscreen Camera Modal */
+    .fullscreen-camera {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #000; color: white;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 14px;
+    }
+    .fs-top-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      z-index: 2;
+    }
+    .fs-btn-icon {
+      background: rgba(15, 23, 42, 0.75); color: white; border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .fs-btn-icon:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .fs-stage {
+      position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; margin: 10px 0; border-radius: 12px; background: #090d16;
+    }
+    .fs-stage video {
+      width: 100%; height: 100%; object-fit: contain;
+    }
+    .mirror-video {
+      transform: scaleX(-1);
+    }
+
+    .rec-badge {
+      display: inline-block; background: #dc2626; color: white;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+    }
+
+    .fs-controls {
+      display: flex; gap: 10px; flex-wrap: wrap; z-index: 2;
     }
     .cam-btn {
-      flex: 1; padding: 10px; border: none; border-radius: 8px;
+      flex: 1; min-width: 110px; padding: 12px; border: none; border-radius: 10px;
       font-weight: 700; cursor: pointer; font-size: 0.95rem;
     }
     .btn-rec { background: #dc2626; color: white; }
     .btn-stop { background: #f59e0b; color: #0f172a; }
     .btn-retake { background: #475569; color: white; }
-    .rec-badge {
-      display: inline-block; background: #dc2626; color: white;
-      padding: 3px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-      margin-bottom: 8px;
-    }
+    .btn-use { background: #16a34a; color: white; }
 
     /* Rule Notice */
     .rule-box {
@@ -196,20 +237,25 @@
           </div>
 
           <div class="form-group">
-            <label>ຖ່າຍສົດວິດີໂອ (ຍາວສຸດ 2 ນາທີ):</label>
+            <label>ວິດີໂອຖ່າຍສົດ (ຍາວສຸດ 2 ນາທີ):</label>
 
-            <div id="liveRecorderBox" class="camera-box">
-              <div id="recIndicator" class="rec-badge hidden">● ກຳລັງຖ່າຍສົດ <span id="recTimer">00:00</span> / 02:00</div>
-              <video id="cameraPreview" autoplay playsinline muted></video>
-              <video id="recordedPreview" class="hidden" controls playsinline></video>
+            <button type="button" id="btnOpenCamera" class="btn-open-camera" onclick="openFullscreenCamera()">
+              🎥 ຖ່າຍວິດີໂອ
+            </button>
 
-              <div class="cam-controls">
-                <button type="button" id="btnStartRec" class="cam-btn btn-rec" onclick="startRecording()">🎥 ເລີ່ມຖ່າຍສົດ (ສຸດ 2 ນາທີ)</button>
-                <button type="button" id="btnStopRec" class="cam-btn btn-stop hidden" onclick="stopRecording()">⏹ ຢຸດຖ່າຍ</button>
-                <button type="button" id="btnRetake" class="cam-btn btn-retake hidden" onclick="retakeVideo()">🔄 ຖ່າຍໃໝ່</button>
+            <!-- ສະແດງວິດີໂອທີ່ຖ່າຍແລ້ວໃນໜ້າຟອມ -->
+            <div id="attachedVideoBox" class="attached-box hidden">
+              <div style="font-weight: 700; color: #166534; margin-bottom: 6px;">
+                ✅ ແນບວິດີໂອຖ່າຍສົດແລ້ວ (<span id="attachedSizeLabel">0 MB</span>)
+              </div>
+              <video id="attachedVideoPreview" controls playsinline></video>
+              <div class="attached-actions">
+                <button type="button" class="cam-btn btn-retake" onclick="openFullscreenCamera()">🔄 ຖ່າຍໃໝ່</button>
+                <button type="button" class="cam-btn btn-delete" style="margin-top:0;" onclick="clearAttachedVideo()">🗑 ລົບວິດີໂອ</button>
               </div>
             </div>
 
+            <!-- Fallback ສຳລັບອຸປະກອນທີ່ບໍ່ຮອງຮັບ MediaRecorder -->
             <div id="fallbackCaptureBox" class="hidden" style="margin-top: 10px;">
               <input type="file" id="videoFileFallback" accept="video/*" capture="environment">
             </div>
@@ -218,6 +264,47 @@
           <button type="submit" id="submitBtn" class="btn-primary">ສົ່ງວິດີໂອຖ່າຍສົດ</button>
         </form>
         <div id="userStatus"></div>
+      </div>
+    </div>
+
+    <!-- ==================== ໂໝດຖ່າຍວິດີໂອເຕັມຈໍ ==================== -->
+    <div id="fullscreenCameraModal" class="fullscreen-camera hidden">
+      <div class="fs-top-bar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="recIndicator" class="rec-badge hidden">● ກຳລັງຖ່າຍສົດ <span id="recTimer">00:00</span> / 02:00</span>
+          <span id="cameraModeBadge" style="font-size:0.85rem; background:rgba(255,255,255,0.15); padding:4px 10px; border-radius:999px;">
+            ກ້ອງຫຼັງ
+          </span>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btnSwitchCamera" class="fs-btn-icon" onclick="switchCameraFacing()">
+            🔄 ສະຫຼັບກ້ອງ
+          </button>
+          <button type="button" id="btnCloseCamera" class="fs-btn-icon" onclick="closeFullscreenCamera()">
+            ✕ ປິດ
+          </button>
+        </div>
+      </div>
+
+      <div class="fs-stage">
+        <video id="cameraPreview" autoplay playsinline muted></video>
+        <video id="recordedPreview" class="hidden" controls playsinline></video>
+      </div>
+
+      <div class="fs-controls">
+        <button type="button" id="btnStartRec" class="cam-btn btn-rec" onclick="startRecording()">
+          🎥 ເລີ່ມຖ່າຍສົດ (ສຸດ 2 ນາທີ)
+        </button>
+        <button type="button" id="btnStopRec" class="cam-btn btn-stop hidden" onclick="stopRecording()">
+          ⏹ ຢຸດຖ່າຍ
+        </button>
+        <button type="button" id="btnRetake" class="cam-btn btn-retake hidden" onclick="retakeVideo()">
+          🔄 ຖ່າຍໃໝ່
+        </button>
+        <button type="button" id="btnUseVideo" class="cam-btn btn-use hidden" onclick="confirmUseRecordedVideo()">
+          ✅ ໃຊ້ວິດີໂອນີ້
+        </button>
       </div>
     </div>
 
@@ -334,9 +421,13 @@
     let currentScorePeriod = "week";
 
     let cameraStream = null;
+    let currentFacingMode = "environment"; // "environment" = ກ້ອງຫຼັງ, "user" = ກ້ອງໜ້າ
     let mediaRecorder = null;
     let recordedChunks = [];
-    let recordedBlob = null;
+    let draftRecordedBlob = null; // ວິດີໂອທີ່ຖ່າຍສົດໃນ modal (ລໍຖ້າກົດ "ໃຊ້ວິດີໂອນີ້")
+    let confirmedVideoBlob = null; // ວິດີໂອທີ່ຢືນຢັນແລ້ວເພື່ອສົ່ງຟອມ
+    let attachedObjectUrl = null;
+    let draftObjectUrl = null;
     let recInterval = null;
     let recSeconds = 0;
     let useFallbackCapture = false;
@@ -567,32 +658,132 @@
       });
     }
 
-    async function initCamera() {
+    function updateCameraMirrorStyle() {
       const preview = document.getElementById("cameraPreview");
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-        enableFallbackMode();
-        return;
-      }
-
-      try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: "environment" },
-            width: { ideal: 480 },
-            height: { ideal: 360 }
-          },
-          audio: true
-        });
-        preview.srcObject = cameraStream;
-      } catch (err) {
-        enableFallbackMode();
+      const modeBadge = document.getElementById("cameraModeBadge");
+      if (currentFacingMode === "user") {
+        preview.classList.add("mirror-video");
+        modeBadge.innerText = "ກ້ອງໜ້າ";
+      } else {
+        preview.classList.remove("mirror-video");
+        modeBadge.innerText = "ກ້ອງຫຼັງ";
       }
     }
 
-    function enableFallbackMode() {
-      useFallbackCapture = true;
-      document.getElementById("liveRecorderBox").classList.add("hidden");
-      document.getElementById("fallbackCaptureBox").classList.remove("hidden");
+    async function startCameraStream(facing = currentFacingMode) {
+      stopCameraStream();
+      currentFacingMode = facing;
+      updateCameraMirrorStyle();
+
+      const preview = document.getElementById("cameraPreview");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        throw new Error("UNSUPPORTED");
+      }
+
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: { ideal: currentFacingMode },
+          width: { ideal: 720 },
+          height: { ideal: 1280 }
+        },
+        audio: true
+      });
+
+      cameraStream = stream;
+      preview.srcObject = cameraStream;
+      await preview.play().catch(() => {});
+    }
+
+    function stopCameraStream() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+      const preview = document.getElementById("cameraPreview");
+      if (preview) {
+        preview.srcObject = null;
+      }
+    }
+
+    async function openFullscreenCamera() {
+      const check = checkDeviceAndBrowser();
+      if (!check.allowed) {
+        applyUserAccessRules();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        useFallbackCapture = true;
+        document.getElementById("fallbackCaptureBox").classList.remove("hidden");
+        document.getElementById("videoFileFallback").click();
+        return;
+      }
+
+      document.getElementById("fullscreenCameraModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      resetModalRecorderState();
+
+      try {
+        await startCameraStream(currentFacingMode);
+      } catch (err) {
+        closeFullscreenCamera();
+        useFallbackCapture = true;
+        document.getElementById("fallbackCaptureBox").classList.remove("hidden");
+        alert("⚠️ ບໍ່ສາມາດເປີດກ້ອງແບບສົດໃນໜ້າຈໍໄດ້ ລະບົບຈຶ່ງເປີດໂໝດຖ່າຍຜ່ານກ້ອງລະບົບແທນ.");
+      }
+    }
+
+    function closeFullscreenCamera() {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        try { mediaRecorder.stop(); } catch (_) {}
+      }
+      clearInterval(recInterval);
+      stopCameraStream();
+      if (draftObjectUrl) {
+        URL.revokeObjectURL(draftObjectUrl);
+        draftObjectUrl = null;
+      }
+      draftRecordedBlob = null;
+      document.getElementById("fullscreenCameraModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    async function switchCameraFacing() {
+      if (mediaRecorder && mediaRecorder.state === "recording") return;
+      const nextFacing = currentFacingMode === "environment" ? "user" : "environment";
+      const switchBtn = document.getElementById("btnSwitchCamera");
+      switchBtn.disabled = true;
+
+      try {
+        await startCameraStream(nextFacing);
+      } catch (err) {
+        // ຖ້າສະຫຼັບໄປກ້ອງອີກຝັ່ງບໍ່ໄດ້ ໃຫ້ກັບມາກ້ອງເດີມ
+        await startCameraStream(currentFacingMode).catch(() => {});
+        alert("❌ ບໍ່ສາມາດສະຫຼັບກ້ອງໄດ້ໃນອຸປະກອນນີ້.");
+      } finally {
+        switchBtn.disabled = false;
+      }
+    }
+
+    function resetModalRecorderState() {
+      recordedChunks = [];
+      draftRecordedBlob = null;
+      recSeconds = 0;
+      updateTimerText();
+      clearInterval(recInterval);
+      if (draftObjectUrl) {
+        URL.revokeObjectURL(draftObjectUrl);
+        draftObjectUrl = null;
+      }
+
+      document.getElementById("recIndicator").classList.add("hidden");
+      document.getElementById("recordedPreview").classList.add("hidden");
+      document.getElementById("cameraPreview").classList.remove("hidden");
+      document.getElementById("btnStartRec").classList.remove("hidden");
+      document.getElementById("btnStopRec").classList.add("hidden");
+      document.getElementById("btnRetake").classList.add("hidden");
+      document.getElementById("btnUseVideo").classList.add("hidden");
+      document.getElementById("btnSwitchCamera").disabled = false;
     }
 
     function startRecording() {
@@ -602,7 +793,7 @@
       }
 
       recordedChunks = [];
-      recordedBlob = null;
+      draftRecordedBlob = null;
       document.getElementById("recordedPreview").classList.add("hidden");
       document.getElementById("cameraPreview").classList.remove("hidden");
 
@@ -627,13 +818,18 @@
 
       mediaRecorder.onstop = () => {
         const finalType = mediaRecorder.mimeType || "video/webm";
-        recordedBlob = new Blob(recordedChunks, { type: finalType });
-        const url = URL.createObjectURL(recordedBlob);
+        draftRecordedBlob = new Blob(recordedChunks, { type: finalType });
+        if (draftObjectUrl) URL.revokeObjectURL(draftObjectUrl);
+        draftObjectUrl = URL.createObjectURL(draftRecordedBlob);
+
         const recPreview = document.getElementById("recordedPreview");
-        recPreview.src = url;
+        recPreview.src = draftObjectUrl;
         document.getElementById("cameraPreview").classList.add("hidden");
         recPreview.classList.remove("hidden");
+
         document.getElementById("btnRetake").classList.remove("hidden");
+        document.getElementById("btnUseVideo").classList.remove("hidden");
+        document.getElementById("btnSwitchCamera").disabled = false;
       };
 
       mediaRecorder.start(1000);
@@ -643,6 +839,8 @@
       document.getElementById("btnStartRec").classList.add("hidden");
       document.getElementById("btnStopRec").classList.remove("hidden");
       document.getElementById("btnRetake").classList.add("hidden");
+      document.getElementById("btnUseVideo").classList.add("hidden");
+      document.getElementById("btnSwitchCamera").disabled = true;
 
       recInterval = setInterval(() => {
         recSeconds++;
@@ -662,18 +860,48 @@
       document.getElementById("btnStopRec").classList.add("hidden");
     }
 
-    function retakeVideo() {
-      recordedBlob = null;
-      recordedChunks = [];
-      recSeconds = 0;
-      updateTimerText();
-      clearInterval(recInterval);
-      document.getElementById("recIndicator").classList.add("hidden");
-      document.getElementById("recordedPreview").classList.add("hidden");
-      document.getElementById("cameraPreview").classList.remove("hidden");
-      document.getElementById("btnRetake").classList.add("hidden");
-      document.getElementById("btnStopRec").classList.add("hidden");
-      document.getElementById("btnStartRec").classList.remove("hidden");
+    async function retakeVideo() {
+      resetModalRecorderState();
+      if (!cameraStream) {
+        try {
+          await startCameraStream(currentFacingMode);
+        } catch (_) {}
+      }
+    }
+
+    function confirmUseRecordedVideo() {
+      if (!draftRecordedBlob) return;
+
+      confirmedVideoBlob = draftRecordedBlob;
+      draftRecordedBlob = null;
+
+      if (attachedObjectUrl) {
+        URL.revokeObjectURL(attachedObjectUrl);
+      }
+      attachedObjectUrl = URL.createObjectURL(confirmedVideoBlob);
+
+      const sizeMb = (confirmedVideoBlob.size / (1024 * 1024)).toFixed(2);
+      document.getElementById("attachedSizeLabel").innerText = `${sizeMb} MB`;
+      document.getElementById("attachedVideoPreview").src = attachedObjectUrl;
+      document.getElementById("attachedVideoBox").classList.remove("hidden");
+      document.getElementById("btnOpenCamera").classList.add("hidden");
+
+      closeFullscreenCamera();
+    }
+
+    function clearAttachedVideo() {
+      confirmedVideoBlob = null;
+      if (attachedObjectUrl) {
+        URL.revokeObjectURL(attachedObjectUrl);
+        attachedObjectUrl = null;
+      }
+      const vid = document.getElementById("attachedVideoPreview");
+      vid.pause();
+      vid.removeAttribute("src");
+      vid.load();
+
+      document.getElementById("attachedVideoBox").classList.add("hidden");
+      document.getElementById("btnOpenCamera").classList.remove("hidden");
     }
 
     function updateTimerText() {
@@ -700,6 +928,10 @@
     }
 
     function switchTab(tab) {
+      if (tab !== "user") {
+        closeFullscreenCamera();
+      }
+
       document.getElementById('btnNavUser').classList.remove('active');
       document.getElementById('btnNavScores').classList.remove('active');
       document.getElementById('btnNavAdmin').classList.remove('active');
@@ -730,15 +962,13 @@
     function applyUserAccessRules() {
       const check = checkDeviceAndBrowser();
       if (!check.allowed) {
+        closeFullscreenCamera();
         document.getElementById("userFormCard").classList.add("hidden");
         document.getElementById("blockedView").classList.remove("hidden");
         document.getElementById("blockedReason").innerText = check.reason;
       } else {
         document.getElementById("blockedView").classList.add("hidden");
         document.getElementById("userFormCard").classList.remove("hidden");
-        if (!cameraStream && !useFallbackCapture) {
-          initCamera();
-        }
       }
     }
 
@@ -771,12 +1001,12 @@
       let mimeType = "video/webm";
 
       if (!useFallbackCapture) {
-        if (!recordedBlob) {
-          statusDiv.innerHTML = `<div class="alert alert-error">❌ ກະລຸນາກົດ "ເລີ່ມຖ່າຍສົດ" ແລະ "ຢຸດຖ່າຍ" ກ່ອນສົ່ງວິດີໂອ.</div>`;
+        if (!confirmedVideoBlob) {
+          statusDiv.innerHTML = `<div class="alert alert-error">❌ ກະລຸນາກົດປຸ່ມ "ຖ່າຍວິດີໂອ" ແລ້ວຖ່າຍສົດ ແລະ ກົດ "ໃຊ້ວິດີໂອນີ້" ກ່ອນສົ່ງ.</div>`;
           return;
         }
-        videoToUpload = recordedBlob;
-        mimeType = recordedBlob.type || "video/webm";
+        videoToUpload = confirmedVideoBlob;
+        mimeType = confirmedVideoBlob.type || "video/webm";
         const ext = mimeType.includes("mp4") ? "mp4" : "webm";
         originalFileName = `live_${Date.now()}.${ext}`;
       } else {
@@ -821,7 +1051,7 @@
           if (data.status === "success") {
             statusDiv.innerHTML = `<div class="alert alert-success">✅ ${data.message}</div>`;
             document.getElementById('uploadForm').reset();
-            retakeVideo();
+            clearAttachedVideo();
             verifyWeeklyQuota();
           } else {
             statusDiv.innerHTML = `<div class="alert alert-error">❌ ເກີດຂໍ້ຜິດພາດ: ${data.message}</div>`;
