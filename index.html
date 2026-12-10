@@ -7,54 +7,46 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; font-family: 'Noto Sans Lao', sans-serif; }
-    body { margin: 0; background: #ecfdf5; color: #064e3b; }
+    body { margin: 0; background: #f0f4f8; color: #1e293b; }
 
     /* Navbar */
     .navbar {
-      background: #064e3b; color: white; padding: 15px 20px;
+      background: #0f172a; color: white; padding: 15px 20px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      box-shadow: 0 2px 10px rgba(6, 78, 59, 0.18);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     }
     .navbar h2 { margin: 0; font-size: 1.08rem; }
     .nav-btns button {
-      background: #047857; color: white; border: none; padding: 8px 12px;
+      background: #334155; color: white; border: none; padding: 8px 12px;
       border-radius: 6px; cursor: pointer; margin-left: 4px; font-weight: 600; font-size: 0.9rem;
-      transition: background 0.2s;
     }
-    .nav-btns button:hover { background: #059669; }
-    .nav-btns button.active { background: #16a34a; box-shadow: 0 0 0 2px #a7f3d0; }
+    .nav-btns button.active { background: #2563eb; }
 
     /* Container */
     .container { max-width: 960px; margin: 20px auto; padding: 0 15px; }
     .card {
       background: white; padding: 22px; border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(5, 150, 105, 0.08); margin-bottom: 20px;
-      border: 1px solid #d1fae5;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px;
     }
-    h3 { margin-top: 0; color: #065f46; border-bottom: 2px solid #d1fae5; padding-bottom: 10px; }
+    h3 { margin-top: 0; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
 
     /* Form Elements */
     .form-group { margin-bottom: 15px; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; color: #064e3b; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
     input[type="text"], input[type="password"], input[type="number"], textarea, input[type="file"], select {
-      width: 100%; padding: 10px 12px; border: 1px solid #a7f3d0;
-      border-radius: 8px; font-size: 1rem; background: #fafffd; color: #064e3b;
-    }
-    input:focus, select:focus {
-      outline: none; border-color: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 1rem; background: white;
     }
     .btn-primary {
-      background: #16a34a; color: white; border: none; padding: 12px 20px;
+      background: #2563eb; color: white; border: none; padding: 12px 20px;
       border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; width: 100%;
-      transition: background 0.2s;
     }
-    .btn-primary:hover { background: #15803d; }
-    .btn-primary:disabled { background: #86efac; color: #14532d; cursor: not-allowed; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
 
     /* Live Camera Box */
     .camera-box {
-      background: #052e16; border-radius: 10px; padding: 12px; color: white; margin-top: 10px;
-      border: 1px solid #15803d;
+      background: #0f172a; border-radius: 10px; padding: 12px; color: white; margin-top: 10px;
     }
     video {
       width: 100%; max-height: 360px; border-radius: 8px; background: #000; display: block;
@@ -63,15 +55,12 @@
       display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;
     }
     .cam-btn {
-      flex: 1; min-width: 120px; padding: 10px; border: none; border-radius: 8px;
-      font-weight: 700; cursor: pointer; font-size: 0.92rem; transition: opacity 0.2s;
+      flex: 1; padding: 10px; border: none; border-radius: 8px;
+      font-weight: 700; cursor: pointer; font-size: 0.95rem;
     }
-    .cam-btn:hover:not(:disabled) { opacity: 0.92; }
-    .cam-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-switch { background: #10b981; color: #052e16; }
     .btn-rec { background: #dc2626; color: white; }
-    .btn-stop { background: #f59e0b; color: #052e16; }
-    .btn-retake { background: #047857; color: white; }
+    .btn-stop { background: #f59e0b; color: #0f172a; }
+    .btn-retake { background: #475569; color: white; }
     .rec-badge {
       display: inline-block; background: #dc2626; color: white;
       padding: 3px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
@@ -80,9 +69,8 @@
 
     /* Rule Notice */
     .rule-box {
-      background: #f0fdf4; border-left: 4px solid #16a34a;
+      background: #eff6ff; border-left: 4px solid #2563eb;
       padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 0.92rem;
-      color: #14532d;
     }
     .rule-box ul { margin: 6px 0 0 0; padding-left: 18px; }
     .rule-box li { margin-bottom: 4px; }
@@ -102,10 +90,10 @@
     /* Period Tabs & Summary Cards */
     .period-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .period-tab-btn {
-      background: #d1fae5; color: #065f46; border: none; padding: 8px 14px;
+      background: #e2e8f0; color: #1e293b; border: none; padding: 8px 14px;
       border-radius: 8px; font-weight: 700; cursor: pointer;
     }
-    .period-tab-btn.active { background: #059669; color: white; }
+    .period-tab-btn.active { background: #0284c7; color: white; }
 
     .week-filter-bar {
       display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0;
@@ -115,37 +103,34 @@
       gap: 12px; margin-bottom: 16px;
     }
     .week-box {
-      background: #f0fdf4; border: 1px solid #a7f3d0; border-radius: 10px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px;
       padding: 12px 14px;
     }
-    .week-box.active-week { border-color: #16a34a; background: #dcfce7; }
-    .week-title { font-weight: 700; color: #064e3b; margin-bottom: 6px; }
-    .week-meta { font-size: 0.9rem; color: #065f46; }
+    .week-box.active-week { border-color: #2563eb; background: #eff6ff; }
+    .week-title { font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .week-meta { font-size: 0.9rem; color: #334155; }
 
     /* Tables */
     .table-responsive { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
-    th, td { border: 1px solid #d1fae5; padding: 9px; text-align: left; }
-    th { background: #ecfdf5; font-weight: 700; color: #064e3b; }
+    th, td { border: 1px solid #e2e8f0; padding: 9px; text-align: left; }
+    th { background: #f8fafc; font-weight: 700; }
     .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
     .badge-wait { background: #fef08a; color: #854d0e; }
     .badge-done { background: #bbf7d0; color: #166534; }
-    .badge-week { background: #d1fae5; color: #047857; }
+    .badge-week { background: #e0e7ff; color: #1e40af; }
     .video-link {
-      display: inline-block; background: #059669; color: white;
+      display: inline-block; background: #0284c7; color: white;
       padding: 5px 10px; border-radius: 5px; text-decoration: none; font-size: 0.82rem;
     }
-    .video-link:hover { background: #047857; }
     .btn-save {
       background: #16a34a; color: white; border: none; padding: 6px 10px;
       border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
     }
-    .btn-save:hover { background: #15803d; }
     .btn-grant {
-      background: #0d9488; color: white; border: none; padding: 6px 10px;
+      background: #7c3aed; color: white; border: none; padding: 6px 10px;
       border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.82rem; margin-top: 4px;
     }
-    .btn-grant:hover:not(:disabled) { background: #0f766e; }
     .btn-grant:disabled { background: #cbd5e1; color: #475569; cursor: not-allowed; }
     .btn-delete {
       background: #dc2626; color: white; border: none; padding: 6px 10px;
@@ -155,8 +140,8 @@
 
     .hidden { display: none; }
     .alert { padding: 12px; border-radius: 8px; margin-top: 15px; font-weight: 600; text-align: center; }
-    .alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .alert-success { background: #dcfce7; color: #166534; }
+    .alert-error { background: #fee2e2; color: #991b1b; }
   </style>
 </head>
 <body>
@@ -165,9 +150,9 @@
   <div class="navbar">
     <h2>📹 ລະບົບສົ່ງວິດີໂອຖ່າຍສົດ</h2>
     <div class="nav-btns">
-      <button id="btnNavUser" class="active" onclick="switchTab('user')">ສົ່ງງານ (User)</button>
+      <button id="btnNavUser" class="active" onclick="switchTab('user')">ສົ່ງງານ</button>
       <button id="btnNavScores" onclick="switchTab('scores')">ກວດຄະແນນ</button>
-      <button id="btnNavAdmin" onclick="switchTab('admin')">ແອັດມິນ</button>
+      <button id="btnNavAdmin" class="hidden" onclick="switchTab('admin')">ແອັດມິນ</button>
     </div>
   </div>
 
@@ -191,7 +176,6 @@
           <ul>
             <li>ຊ່ອງ <strong>ຫ້ອງ</strong> ຕ້ອງເປັນ <strong>ຕົວເລກເທົ່ານັ້ນ</strong> (ເຊັ່ນ: 104, 105, 108).</li>
             <li>ຕ້ອງເປັນ <strong>ວິດີໂອຖ່າຍສົດຜ່ານກ້ອງເທົ່ານັ້ນ</strong> (ບໍ່ສາມາດເລືອກໄຟລ໌ເກົ່າຈາກເຄື່ອງໄດ້).</li>
-            <li>ສາມາດສະຫຼັບ <strong>ກ້ອງໜ້າ / ກ້ອງຫຼັງ</strong> ກ່ອນກົດຖ່າຍໄດ້.</li>
             <li>ຖ່າຍໄດ້ຍາວສຸດ <strong>2 ນາທີ (02:00)</strong> ຕໍ່ 1 ຄັ້ງ.</li>
             <li><strong>1 ຫ້ອງ ສົ່ງໄດ້ 1 ຄັ້ງຕໍ່ອາທິດ</strong> ນອກຈາກໄດ້ຮັບສິດເພີ່ມຈາກແອັດມິນ.</li>
             <li>ອະນຸຍາດສະເພາະ <strong>ມືຖື / ແທັບເລັດ</strong> ຜ່ານ <strong>ບາວເຊີມາດຕະຖານ</strong>.</li>
@@ -220,7 +204,6 @@
               <video id="recordedPreview" class="hidden" controls playsinline></video>
 
               <div class="cam-controls">
-                <button type="button" id="btnSwitchCam" class="cam-btn btn-switch" onclick="switchCamera()">🔄 ສະຫຼັບກ້ອງຫຼັງ</button>
                 <button type="button" id="btnStartRec" class="cam-btn btn-rec" onclick="startRecording()">🎥 ເລີ່ມຖ່າຍສົດ (ສຸດ 2 ນາທີ)</button>
                 <button type="button" id="btnStopRec" class="cam-btn btn-stop hidden" onclick="stopRecording()">⏹ ຢຸດຖ່າຍ</button>
                 <button type="button" id="btnRetake" class="cam-btn btn-retake hidden" onclick="retakeVideo()">🔄 ຖ່າຍໃໝ່</button>
@@ -304,8 +287,8 @@
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
         <h3 style="border:none; margin:0;">📋 ສະຫຼຸບລາຍອາທິດ ແລະ ລາຍການສົ່ງວິດີໂອ</h3>
         <div>
-          <button onclick="loadAdminData()" style="padding: 6px 12px; cursor:pointer; background:#d1fae5; color:#064e3b; border:1px solid #6ee7b7; border-radius:5px; font-weight:600;">🔄 ໂຫຼດໃໝ່</button>
-          <button onclick="logoutAdmin()" style="padding: 6px 12px; background:#ef4444; color:white; border:none; border-radius:5px; cursor:pointer; font-weight:600;">ອອກຈາກລະບົບ</button>
+          <button onclick="loadAdminData()" style="padding: 6px 12px; cursor:pointer;">🔄 ໂຫຼດໃໝ່</button>
+          <button onclick="logoutAdmin()" style="padding: 6px 12px; background:#ef4444; color:white; border:none; border-radius:5px; cursor:pointer;">ອອກຈາກລະບົບ</button>
         </div>
       </div>
 
@@ -351,32 +334,12 @@
     let currentScorePeriod = "week";
 
     let cameraStream = null;
-    let currentFacingMode = "environment"; // "environment" = ກ້ອງຫຼັງ, "user" = ກ້ອງໜ້າ
     let mediaRecorder = null;
     let recordedChunks = [];
     let recordedBlob = null;
     let recInterval = null;
     let recSeconds = 0;
     let useFallbackCapture = false;
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function isSafeUrl(url) {
-      if (!url) return false;
-      try {
-        const parsed = new URL(url, window.location.origin);
-        return parsed.protocol === "https:" || parsed.protocol === "http:";
-      } catch {
-        return false;
-      }
-    }
 
     function enforceDigitsOnly(input) {
       const cleaned = input.value.replace(/[^0-9]/g, "");
@@ -487,7 +450,7 @@
         if (res.status === "success") {
           userScoreRecords = res.data || [];
           if (userScoreRecords.length === 0) {
-            statusDiv.innerHTML = `<div class="alert alert-error">ℹ️ ຍັງບໍ່ມີປະຫວັດການສົ່ງງານ ແລະ ຄະແນນຂອງຫ້ອງ ${escapeHtml(roomNumber)}.</div>`;
+            statusDiv.innerHTML = `<div class="alert alert-error">ℹ️ ຍັງບໍ່ມີປະຫວັດການສົ່ງງານ ແລະ ຄະແນນຂອງຫ້ອງ ${roomNumber}.</div>`;
             resultArea.classList.add("hidden");
           } else {
             resultArea.classList.remove("hidden");
@@ -495,7 +458,7 @@
             renderUserScoreView();
           }
         } else {
-          statusDiv.innerHTML = `<div class="alert alert-error">❌ ${escapeHtml(res.message)}</div>`;
+          statusDiv.innerHTML = `<div class="alert alert-error">❌ ${res.message}</div>`;
           resultArea.classList.add("hidden");
         }
       })
@@ -572,10 +535,10 @@
           renderUserScoreView();
         };
         box.innerHTML = `
-          <div class="week-title">📌 ${escapeHtml(labelPrefix)} ${escapeHtml(g.key)}</div>
+          <div class="week-title">📌 ${labelPrefix} ${g.key}</div>
           <div class="week-meta">
             ສົ່ງແລ້ວ: <strong>${g.count}</strong> ຄັ້ງ<br>
-            ຄະແນນລວມ: <strong>${escapeHtml(totalScore)}</strong> | ສະເລ່ຍ: <strong>${escapeHtml(avg)}</strong>
+            ຄະແນນລວມ: <strong>${totalScore}</strong> | ສະເລ່ຍ: <strong>${avg}</strong>
           </div>
         `;
         summaryGrid.appendChild(box);
@@ -588,97 +551,46 @@
       tbody.innerHTML = "";
       filtered.forEach(item => {
         const badgeClass = item.status === "ກວດແລ້ວ" ? "badge-done" : "badge-wait";
-        const scoreText = (item.score !== "" && item.score !== null && item.score !== undefined)
-          ? `<strong>${escapeHtml(item.score)}</strong>`
-          : "-";
+        const scoreText = (item.score !== "" && item.score !== null && item.score !== undefined) ? `<strong>${item.score}</strong>` : "-";
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><span class="badge badge-week">${escapeHtml(item.weekKey)}</span></td>
-          <td>${escapeHtml(item.monthKey)}</td>
-          <td>${escapeHtml(item.yearKey)}</td>
-          <td>${escapeHtml(item.timestamp)}</td>
-          <td>${escapeHtml(item.taskTitle)}</td>
-          <td><span class="badge ${badgeClass}">${escapeHtml(item.status)}</span></td>
+          <td><span class="badge badge-week">${item.weekKey}</span></td>
+          <td>${item.monthKey}</td>
+          <td>${item.yearKey}</td>
+          <td>${item.timestamp}</td>
+          <td>${item.taskTitle}</td>
+          <td><span class="badge ${badgeClass}">${item.status}</span></td>
           <td>${scoreText}</td>
-          <td>${escapeHtml(item.remark || "-")}</td>
+          <td>${item.remark || "-"}</td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    function stopCameraStream() {
-      if (cameraStream) {
-        cameraStream.getTracks().forEach(track => track.stop());
-        cameraStream = null;
-      }
-      const preview = document.getElementById("cameraPreview");
-      if (preview) {
-        preview.srcObject = null;
-      }
-    }
-
-    function updateSwitchCamButtonLabel() {
-      const btn = document.getElementById("btnSwitchCam");
-      if (!btn) return;
-      if (currentFacingMode === "environment") {
-        btn.innerText = "🤳 ສະຫຼັບກ້ອງໜ້າ";
-      } else {
-        btn.innerText = "🔄 ສະຫຼັບກ້ອງຫຼັງ";
-      }
-    }
-
-    async function initCamera(facingMode = currentFacingMode) {
+    async function initCamera() {
       const preview = document.getElementById("cameraPreview");
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
         enableFallbackMode();
         return;
       }
 
-      stopCameraStream();
-
       try {
         cameraStream = await navigator.mediaDevices.getUserMedia({
           video: {
-            facingMode: { ideal: facingMode },
+            facingMode: { ideal: "environment" },
             width: { ideal: 480 },
             height: { ideal: 360 }
           },
           audio: true
         });
-        currentFacingMode = facingMode;
         preview.srcObject = cameraStream;
-        updateSwitchCamButtonLabel();
       } catch (err) {
-        if (!cameraStream && !useFallbackCapture) {
-          enableFallbackMode();
-        } else {
-          alert("❌ ບໍ່ສາມາດສະຫຼັບກ້ອງໄດ້ ກະລຸນາກວດສອບສິດກ້ອງໃນບາວເຊີ.");
-        }
+        enableFallbackMode();
       }
-    }
-
-    async function switchCamera() {
-      if (mediaRecorder && mediaRecorder.state === "recording") {
-        alert("⚠️ ກະລຸນາຢຸດຖ່າຍກ່ອນຈຶ່ງສະຫຼັບກ້ອງ.");
-        return;
-      }
-      const nextMode = currentFacingMode === "environment" ? "user" : "environment";
-      const btnSwitch = document.getElementById("btnSwitchCam");
-      btnSwitch.disabled = true;
-      recordedBlob = null;
-      recordedChunks = [];
-      document.getElementById("recordedPreview").classList.add("hidden");
-      document.getElementById("cameraPreview").classList.remove("hidden");
-      document.getElementById("btnRetake").classList.add("hidden");
-      document.getElementById("btnStartRec").classList.remove("hidden");
-
-      await initCamera(nextMode);
-      btnSwitch.disabled = false;
     }
 
     function enableFallbackMode() {
       useFallbackCapture = true;
-      stopCameraStream();
       document.getElementById("liveRecorderBox").classList.add("hidden");
       document.getElementById("fallbackCaptureBox").classList.remove("hidden");
     }
@@ -722,19 +634,16 @@
         document.getElementById("cameraPreview").classList.add("hidden");
         recPreview.classList.remove("hidden");
         document.getElementById("btnRetake").classList.remove("hidden");
-        document.getElementById("btnSwitchCam").disabled = false;
       };
 
       mediaRecorder.start(1000);
       recSeconds = 0;
       updateTimerText();
       document.getElementById("recIndicator").classList.remove("hidden");
-      document.getElementById("btnSwitchCam").disabled = true;
       document.getElementById("btnStartRec").classList.add("hidden");
       document.getElementById("btnStopRec").classList.remove("hidden");
       document.getElementById("btnRetake").classList.add("hidden");
 
-      clearInterval(recInterval);
       recInterval = setInterval(() => {
         recSeconds++;
         updateTimerText();
@@ -765,7 +674,6 @@
       document.getElementById("btnRetake").classList.add("hidden");
       document.getElementById("btnStopRec").classList.add("hidden");
       document.getElementById("btnStartRec").classList.remove("hidden");
-      document.getElementById("btnSwitchCam").disabled = false;
     }
 
     function updateTimerText() {
@@ -806,13 +714,9 @@
         document.getElementById('userSection').classList.remove('hidden');
         applyUserAccessRules();
       } else if (tab === 'scores') {
-        stopRecording();
-        stopCameraStream();
         document.getElementById('btnNavScores').classList.add('active');
         document.getElementById('userScoreSection').classList.remove('hidden');
       } else {
-        stopRecording();
-        stopCameraStream();
         document.getElementById('btnNavAdmin').classList.add('active');
         if (currentAdminPass === "99922246") {
           document.getElementById('adminDashboardSection').classList.remove('hidden');
@@ -826,7 +730,6 @@
     function applyUserAccessRules() {
       const check = checkDeviceAndBrowser();
       if (!check.allowed) {
-        stopCameraStream();
         document.getElementById("userFormCard").classList.add("hidden");
         document.getElementById("blockedView").classList.remove("hidden");
         document.getElementById("blockedReason").innerText = check.reason;
@@ -834,7 +737,7 @@
         document.getElementById("blockedView").classList.add("hidden");
         document.getElementById("userFormCard").classList.remove("hidden");
         if (!cameraStream && !useFallbackCapture) {
-          initCamera(currentFacingMode);
+          initCamera();
         }
       }
     }
@@ -916,16 +819,16 @@
         .then(res => res.json())
         .then(data => {
           if (data.status === "success") {
-            statusDiv.innerHTML = `<div class="alert alert-success">✅ ${escapeHtml(data.message)}</div>`;
+            statusDiv.innerHTML = `<div class="alert alert-success">✅ ${data.message}</div>`;
             document.getElementById('uploadForm').reset();
             retakeVideo();
             verifyWeeklyQuota();
           } else {
-            statusDiv.innerHTML = `<div class="alert alert-error">❌ ເກີດຂໍ້ຜິດພາດ: ${escapeHtml(data.message)}</div>`;
+            statusDiv.innerHTML = `<div class="alert alert-error">❌ ເກີດຂໍ້ຜິດພາດ: ${data.message}</div>`;
           }
         })
         .catch((err) => {
-          statusDiv.innerHTML = `<div class="alert alert-error">❌ ${escapeHtml(err.message || "ບໍ່ສາມາດເຊື່ອມຕໍ່ Server ໄດ້")}</div>`;
+          statusDiv.innerHTML = `<div class="alert alert-error">❌ ${err.message || "ບໍ່ສາມາດເຊື່ອມຕໍ່ Server ໄດ້"}</div>`;
         })
         .finally(() => {
           submitBtn.disabled = false;
@@ -1034,10 +937,10 @@
           renderWeeklyView();
         };
         box.innerHTML = `
-          <div class="week-title">🗓 ອາທິດ ${escapeHtml(g.week)}</div>
+          <div class="week-title">🗓 ອາທິດ ${g.week}</div>
           <div class="week-meta">
             ສົ່ງແລ້ວ: <strong>${g.total}</strong> ຄັ້ງ (${g.rooms.size} ຫ້ອງ)<br>
-            ກວດແລ້ວ: <strong>${g.checked}</strong> / ${g.total} | ຄະແນນສະເລ່ຍ: <strong>${escapeHtml(avg)}</strong>
+            ກວດແລ້ວ: <strong>${g.checked}</strong> / ${g.total} | ຄະແນນສະເລ່ຍ: <strong>${avg}</strong>
           </div>
         `;
         summaryGrid.appendChild(box);
@@ -1049,29 +952,24 @@
 
       tbody.innerHTML = "";
       filteredRows.forEach(item => {
-        const rowIdx = Number(item.rowIndex);
         const badgeClass = item.status === "ກວດແລ້ວ" ? "badge-done" : "badge-wait";
         const hasGranted = String(item.extraQuota || "").toUpperCase() === "GRANTED";
-        const safeVideoUrl = isSafeUrl(item.videoUrl) ? escapeHtml(item.videoUrl) : "#";
-        const videoLinkHtml = isSafeUrl(item.videoUrl)
-          ? `<a href="${safeVideoUrl}" target="_blank" rel="noopener noreferrer" class="video-link">▶ ເບິ່ງວິດີໂອ</a>`
-          : `<span>-</span>`;
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td><span class="badge badge-week">${escapeHtml(item.weekKey)}</span></td>
-          <td>${escapeHtml(item.timestamp)}</td>
-          <td><strong>${escapeHtml(item.senderName)}</strong></td>
-          <td>${escapeHtml(item.taskTitle)}</td>
-          <td>${videoLinkHtml}</td>
-          <td><span class="badge ${badgeClass}">${escapeHtml(item.status)}</span></td>
-          <td><input type="number" id="score_${rowIdx}" value="${escapeHtml(item.score)}" style="width:65px;" placeholder="0-10"></td>
-          <td><input type="text" id="remark_${rowIdx}" value="${escapeHtml(item.remark)}" style="width:120px;" placeholder="ຄຳເຫັນ..."></td>
+          <td><span class="badge badge-week">${item.weekKey}</span></td>
+          <td>${item.timestamp}</td>
+          <td><strong>${item.senderName}</strong></td>
+          <td>${item.taskTitle}</td>
+          <td><a href="${item.videoUrl}" target="_blank" class="video-link">▶ ເບິ່ງວິດີໂອ</a></td>
+          <td><span class="badge ${badgeClass}">${item.status}</span></td>
+          <td><input type="number" id="score_${item.rowIndex}" value="${item.score}" style="width:65px;" placeholder="0-10"></td>
+          <td><input type="text" id="remark_${item.rowIndex}" value="${item.remark}" style="width:120px;" placeholder="ຄຳເຫັນ..."></td>
           <td>
-            <button class="btn-save" onclick="saveGrade(${rowIdx}, this)">ບັນທຶກ</button><br>
-            <button class="btn-grant" ${hasGranted ? "disabled" : ""} onclick="grantExtra(${rowIdx}, this)">
+            <button class="btn-save" onclick="saveGrade(${item.rowIndex}, this)">ບັນທຶກ</button><br>
+            <button class="btn-grant" ${hasGranted ? "disabled" : ""} onclick="grantExtra(${item.rowIndex}, this)">
               ${hasGranted ? "✓ ໃຫ້ສິດແລ້ວ" : "+ ອະນຸມັດສົ່ງເພີ່ມ"}
             </button><br>
-            <button class="btn-delete" onclick="deleteSubmission(${rowIdx}, this)">🗑 ລົບລາຍການ</button>
+            <button class="btn-delete" onclick="deleteSubmission(${item.rowIndex}, '${String(item.senderName).replace(/'/g, "")}', this)">🗑 ລົບລາຍການ</button>
           </td>
         `;
         tbody.appendChild(tr);
@@ -1139,9 +1037,7 @@
       });
     }
 
-    function deleteSubmission(rowIndex, btn) {
-      const rowData = allAdminRows.find(r => Number(r.rowIndex) === Number(rowIndex));
-      const roomLabel = rowData ? rowData.senderName : "";
+    function deleteSubmission(rowIndex, roomLabel, btn) {
       const ok = confirm(`ຢືນຢັນລົບລາຍງານຂອງຫ້ອງ ${roomLabel} ແຖວທີ ${rowIndex} ບໍ່? (ຈະລົບທັງໃນ Sheet ແລະ ຍ້າຍໄຟລ໌ວິດີໂອໄປ Trash)`);
       if (!ok) return;
 
@@ -1176,11 +1072,6 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       applyUserAccessRules();
-    });
-
-    window.addEventListener("beforeunload", () => {
-      clearInterval(recInterval);
-      stopCameraStream();
     });
   </script>
 </body>
