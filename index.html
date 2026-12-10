@@ -187,7 +187,7 @@
 </head>
 <body>
 
-  <!-- Navbar: ຊ່ອນເມນູແອັດມິນ ແລະ ສະແດງເມນູສົ່ງງານເປັນຄ່າເລີ່ມຕົ້ນ -->
+  <!-- Navbar -->
   <div class="navbar">
     <h2>📹 ລະບົບສົ່ງວິດີໂອຖ່າຍສົດ</h2>
     <div class="nav-btns">
@@ -373,7 +373,7 @@
         <h3 style="border:none; margin:0;">📋 ສະຫຼຸບລາຍອາທິດ ແລະ ລາຍການສົ່ງວິດີໂອ</h3>
         <div>
           <button onclick="loadAdminData()" style="padding: 6px 12px; cursor:pointer;">🔄 ໂຫຼດໃໝ່</button>
-          <button onclick="logoutAdmin()" style="padding: 6px 12px; background:#ef4444; color:white; border:none; border-radius:5px; cursor:pointer;">ອອກຈາກລະບົບ</button>
+          <button onclick="logoutAdmin()" style="padding: 6px 12px; background:#ef4444; color:white; border:none; border:none; border-radius:5px; cursor:pointer;">ອອກຈາກລະບົບ</button>
         </div>
       </div>
 
@@ -410,8 +410,14 @@
 
   </div>
 
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxGOx_FCmoQsndRALMMwl2GOGudFcsDb7Fo8FT0pEHWoMY2_PeALONPRuSEDGbEk4zlvw/exec";
+  <script type="module">
+    import { createAssignmentClient, DEFAULT_SCRIPT_URL } from "./assignmentClient.js";
+
+    const client = createAssignmentClient({
+      apiUrl: DEFAULT_SCRIPT_URL,
+      role: "user"
+    });
+
     const MAX_RECORD_SECONDS = 120;
     let currentAdminPass = "";
     let allAdminRows = [];
@@ -492,24 +498,20 @@
         return Promise.resolve(false);
       }
 
-      return fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "checkQuota", senderName: roomNumber })
-      })
-      .then(res => res.json())
-      .then(data => {
-        if (data.status === "success" && !data.canSubmit) {
-          notice.innerText = "⚠️ " + data.message;
-          notice.classList.remove("hidden");
-          submitBtn.disabled = true;
-          return false;
-        } else {
-          notice.classList.add("hidden");
-          submitBtn.disabled = false;
-          return true;
-        }
-      })
-      .catch(() => true);
+      return client.checkQuota(roomNumber)
+        .then(data => {
+          if (data.status === "success" && !data.canSubmit) {
+            notice.innerText = "⚠️ " + data.message;
+            notice.classList.remove("hidden");
+            submitBtn.disabled = true;
+            return false;
+          } else {
+            notice.classList.add("hidden");
+            submitBtn.disabled = false;
+            return true;
+          }
+        })
+        .catch(() => true);
     }
 
     function fetchUserScores() {
@@ -530,34 +532,30 @@
       btn.innerText = "ກຳລັງຄົ້ນຫາ...";
       statusDiv.innerHTML = "";
 
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "getUserScores", roomNumber: roomNumber })
-      })
-      .then(res => res.json())
-      .then(res => {
-        if (res.status === "success") {
-          userScoreRecords = res.data || [];
-          if (userScoreRecords.length === 0) {
-            statusDiv.innerHTML = `<div class="alert alert-error">ℹ️ ຍັງບໍ່ມີປະຫວັດການສົ່ງງານ ແລະ ຄະແນນຂອງຫ້ອງ ${roomNumber}.</div>`;
-            resultArea.classList.add("hidden");
+      client.getUserScores(roomNumber)
+        .then(res => {
+          if (res.status === "success") {
+            userScoreRecords = res.data || [];
+            if (userScoreRecords.length === 0) {
+              statusDiv.innerHTML = `<div class="alert alert-error">ℹ️ ຍັງບໍ່ມີປະຫວັດການສົ່ງງານ ແລະ ຄະແນນຂອງຫ້ອງ ${roomNumber}.</div>`;
+              resultArea.classList.add("hidden");
+            } else {
+              resultArea.classList.remove("hidden");
+              populateUserPeriodOptions();
+              renderUserScoreView();
+            }
           } else {
-            resultArea.classList.remove("hidden");
-            populateUserPeriodOptions();
-            renderUserScoreView();
+            statusDiv.innerHTML = `<div class="alert alert-error">❌ ${res.message}</div>`;
+            resultArea.classList.add("hidden");
           }
-        } else {
-          statusDiv.innerHTML = `<div class="alert alert-error">❌ ${res.message}</div>`;
-          resultArea.classList.add("hidden");
-        }
-      })
-      .catch(() => {
-        statusDiv.innerHTML = `<div class="alert alert-error">❌ ບໍ່ສາມາດດຶງຂໍ້ມູນຄະແນນໄດ້</div>`;
-      })
-      .finally(() => {
-        btn.disabled = false;
-        btn.innerText = "🔍 ກວດເບິ່ງຄະແນນ";
-      });
+        })
+        .catch(() => {
+          statusDiv.innerHTML = `<div class="alert alert-error">❌ ບໍ່ສາມາດດຶງຂໍ້ມູນຄະແນນໄດ້</div>`;
+        })
+        .finally(() => {
+          btn.disabled = false;
+          btn.innerText = "🔍 ກວດເບິ່ງຄະແນນ";
+        });
     }
 
     function setScorePeriod(period) {
@@ -1031,21 +1029,14 @@
 
       blobToBase64(videoToUpload)
         .then((base64Data) => {
-          const payload = {
-            action: "upload",
+          return client.uploadVideoSubmission({
             senderName: roomNumber,
             taskTitle: taskTitle,
             fileName: `room${roomNumber}_${Date.now()}_${originalFileName}`,
             mimeType: mimeType,
             fileData: base64Data
-          };
-
-          return fetch(SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify(payload)
           });
         })
-        .then(res => res.json())
         .then(data => {
           if (data.status === "success") {
             statusDiv.innerHTML = `<div class="alert alert-success">✅ ${data.message}</div>`;
@@ -1093,25 +1084,21 @@
       loading.classList.remove('hidden');
       table.classList.add('hidden');
 
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({ action: "getData", password: currentAdminPass })
-      })
-      .then(res => res.json())
-      .then(res => {
-        loading.classList.add('hidden');
-        if (res.status === "success") {
-          allAdminRows = res.data || [];
-          populateWeekFilter(allAdminRows);
-          renderWeeklyView();
-          table.classList.remove('hidden');
-        } else {
-          alert(res.message);
-        }
-      })
-      .catch(() => {
-        loading.innerText = "❌ ໂຫຼດຂໍ້ມູນລົ້ມເຫຼວ";
-      });
+      client.getAdminData(currentAdminPass)
+        .then(res => {
+          loading.classList.add('hidden');
+          if (res.status === "success") {
+            allAdminRows = res.data || [];
+            populateWeekFilter(allAdminRows);
+            renderWeeklyView();
+            table.classList.remove('hidden');
+          } else {
+            alert(res.message);
+          }
+        })
+        .catch(() => {
+          loading.innerText = "❌ ໂຫຼດຂໍ້ມູນລົ້ມເຫຼວ";
+        });
     }
 
     function populateWeekFilter(rows) {
@@ -1211,17 +1198,12 @@
       btn.disabled = true;
       btn.innerText = "...";
 
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({
-          action: "updateGrade",
-          password: currentAdminPass,
-          rowIndex: rowIndex,
-          score: score,
-          remark: remark
-        })
+      client.updateGrade({
+        password: currentAdminPass,
+        rowIndex: rowIndex,
+        score: score,
+        remark: remark
       })
-      .then(res => res.json())
       .then(res => {
         if (res.status === "success") {
           alert("✅ ບັນທຶກຄະແນນສຳເລັດ!");
@@ -1240,15 +1222,10 @@
       btn.disabled = true;
       btn.innerText = "...";
 
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({
-          action: "grantExtraSubmit",
-          password: currentAdminPass,
-          rowIndex: rowIndex
-        })
+      client.grantExtraSubmit({
+        password: currentAdminPass,
+        rowIndex: rowIndex
       })
-      .then(res => res.json())
       .then(res => {
         if (res.status === "success") {
           alert("✅ " + res.message);
@@ -1273,15 +1250,10 @@
       btn.disabled = true;
       btn.innerText = "ກຳລັງລົບ...";
 
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        body: JSON.stringify({
-          action: "deleteRow",
-          password: currentAdminPass,
-          rowIndex: rowIndex
-        })
+      client.deleteSubmission({
+        password: currentAdminPass,
+        rowIndex: rowIndex
       })
-      .then(res => res.json())
       .then(res => {
         if (res.status === "success") {
           alert("✅ " + res.message);
@@ -1298,6 +1270,30 @@
         btn.innerText = "🗑 ລົບລາຍການ";
       });
     }
+
+    Object.assign(window, {
+      enforceDigitsOnly,
+      verifyWeeklyQuota,
+      fetchUserScores,
+      setScorePeriod,
+      renderUserScoreView,
+      openFullscreenCamera,
+      closeFullscreenCamera,
+      switchCameraFacing,
+      startRecording,
+      stopRecording,
+      retakeVideo,
+      confirmUseRecordedVideo,
+      clearAttachedVideo,
+      switchTab,
+      loginAdmin,
+      logoutAdmin,
+      loadAdminData,
+      renderWeeklyView,
+      saveGrade,
+      grantExtra,
+      deleteSubmission
+    });
 
     window.addEventListener("DOMContentLoaded", () => {
       switchTab('user');
