@@ -192,6 +192,49 @@ export function createAssignmentClient({
     });
   }
 
+  // --- Methods ລະບົບຂໍອະນຸມັດແອັດມິນຮອງ (Code.gs) ---
+
+  async function requestApproval({ password, requestActionType, rowIndex, payloadData } = {}) {
+    return postAction("requestApproval", {
+      password: getPassword(password),
+      requestActionType,
+      rowIndex,
+      payloadData
+    });
+  }
+
+  async function getApprovals(password) {
+    return postAction("getApprovals", { password: getPassword(password) });
+  }
+
+  async function reviewApproval(arg1, arg2) {
+    if (arg1 && typeof arg1 === "object") {
+      return postAction("reviewApproval", {
+        password: getPassword(arg1.password),
+        approvalRowIndex: arg1.approvalRowIndex,
+        decision: arg1.decision
+      });
+    }
+    return postAction("reviewApproval", {
+      password: getPassword(),
+      approvalRowIndex: arg1,
+      decision: arg2
+    });
+  }
+
+  async function executeApproval(arg1) {
+    if (arg1 && typeof arg1 === "object") {
+      return postAction("executeApproval", {
+        password: getPassword(arg1.password),
+        approvalRowIndex: arg1.approvalRowIndex
+      });
+    }
+    return postAction("executeApproval", {
+      password: getPassword(),
+      approvalRowIndex: arg1
+    });
+  }
+
   // --- Methods ແບບ REST ເດີມ ---
 
   async function listSubmissions({ assignmentId = "", status = "", studentId = "" } = {}) {
@@ -337,6 +380,10 @@ export function createAssignmentClient({
     updateGrade,
     grantExtraSubmit,
     deleteRow,
+    requestApproval,
+    getApprovals,
+    reviewApproval,
+    executeApproval,
     listSubmissions,
     submitVideoAssignment,
     reviewSubmission,
