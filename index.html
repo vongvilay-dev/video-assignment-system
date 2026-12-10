@@ -669,101 +669,65 @@
         modeBadge.innerText = "ກ້ອງຫຼັງ";
       }
     }
+async function startCameraStream(facing = currentFacingMode) {
+  stopCameraStream();
+  await new Promise((r) => setTimeout(r, 150));
 
-    async function startCameraStream(facing = currentFacingMode) {
-      stopCameraStream();
-      currentFacingMode = facing;
-      updateCameraMirrorStyle();
+  currentFacingMode = facing;
+  updateCameraMirrorStyle();
 
-      const preview = document.getElementById("cameraPreview");
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-        throw new Error("UNSUPPORTED");
-      }
+  const preview = document.getElementById("cameraPreview");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+    throw new Error("UNSUPPORTED");
+  }
 
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: { ideal: currentFacingMode },
-          width: { ideal: 720 },
-          height: { ideal: 1280 }
-        },
-        audio: true
-      });
+  const constraintCandidates = [
+    { video: { facingMode: { exact: currentFacingMode }, width: { ideal: 640 }, height: { ideal: 480 } }, audio: true },
+    { video: { facingMode: { exact: currentFacingMode } }, audio: true },
+    { video: { facingMode: currentFacingMode, width: { ideal: 640 }, height: { ideal: 480 } }, audio: true },
+    { video: { facingMode: currentFacingMode }, audio: true }
+  ];
 
-      cameraStream = stream;
-      preview.srcObject = cameraStream;
-      await preview.play().catch(() => {});
+  let stream = null;
+  let lastError = null;
+
+  for (const constraints of constraintCandidates) {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia(constraints);
+      break;
+    } catch (err) {
+      lastError = err;
     }
+  }
 
-    function stopCameraStream() {
-      if (cameraStream) {
-        cameraStream.getTracks().forEach(track => track.stop());
-        cameraStream = null;
-      }
-      const preview = document.getElementById("cameraPreview");
-      if (preview) {
-        preview.srcObject = null;
-      }
-    }
+  if (!stream) {
+    throw lastError || new Error("CAMERA_SWITCH_FAILED");
+  }
 
-    async function openFullscreenCamera() {
-      const check = checkDeviceAndBrowser();
-      if (!check.allowed) {
-        applyUserAccessRules();
-        return;
-      }
+  cameraStream = stream;
+  preview.srcObject = cameraStream;
+  await preview.play().catch(() => {});
+}
 
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-        useFallbackCapture = true;
-        document.getElementById("fallbackCaptureBox").classList.remove("hidden");
-        document.getElementById("videoFileFallback").click();
-        return;
-      }
+async function switchCameraFacing() {
+  if (mediaRecorder && mediaRecorder.state === "recording") return;
+  const previousFacing = currentFacingMode;
+  const nextFacing = currentFacingMode === "environment" ? "user" : "environment";
+  const switchBtn = document.getElementById("btnSwitchCamera");
+  switchBtn.disabled = true;
 
-      document.getElementById("fullscreenCameraModal").classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-      resetModalRecorderState();
+  try {
+    await startCameraStream(nextFacing);
+  } catch (err) {
+    try {
+      await startCameraStream(previousFacing);
+    } catch (_) {}
+    alert(`❌ ບໍ່ສາມາດສະຫຼັບກ້ອງໄດ້ໃນອຸປະກອນນີ້ (${err && err.name ? err.name : "Error"}).`);
+  } finally {
+    switchBtn.disabled = false;
+  }
+}
 
-      try {
-        await startCameraStream(currentFacingMode);
-      } catch (err) {
-        closeFullscreenCamera();
-        useFallbackCapture = true;
-        document.getElementById("fallbackCaptureBox").classList.remove("hidden");
-        alert("⚠️ ບໍ່ສາມາດເປີດກ້ອງແບບສົດໃນໜ້າຈໍໄດ້ ລະບົບຈຶ່ງເປີດໂໝດຖ່າຍຜ່ານກ້ອງລະບົບແທນ.");
-      }
-    }
-
-    function closeFullscreenCamera() {
-      if (mediaRecorder && mediaRecorder.state === "recording") {
-        try { mediaRecorder.stop(); } catch (_) {}
-      }
-      clearInterval(recInterval);
-      stopCameraStream();
-      if (draftObjectUrl) {
-        URL.revokeObjectURL(draftObjectUrl);
-        draftObjectUrl = null;
-      }
-      draftRecordedBlob = null;
-      document.getElementById("fullscreenCameraModal").classList.add("hidden");
-      document.body.style.overflow = "";
-    }
-
-    async function switchCameraFacing() {
-      if (mediaRecorder && mediaRecorder.state === "recording") return;
-      const nextFacing = currentFacingMode === "environment" ? "user" : "environment";
-      const switchBtn = document.getElementById("btnSwitchCamera");
-      switchBtn.disabled = true;
-
-      try {
-        await startCameraStream(nextFacing);
-      } catch (err) {
-        // ຖ້າສະຫຼັບໄປກ້ອງອີກຝັ່ງບໍ່ໄດ້ ໃຫ້ກັບມາກ້ອງເດີມ
-        await startCameraStream(currentFacingMode).catch(() => {});
-        alert("❌ ບໍ່ສາມາດສະຫຼັບກ້ອງໄດ້ໃນອຸປະກອນນີ້.");
-      } finally {
-        switchBtn.disabled = false;
-      }
-    }
 
     function resetModalRecorderState() {
       recordedChunks = [];
