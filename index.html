@@ -668,20 +668,25 @@
       }
     }
 
-    function stopCameraStream() {
-      if (mediaRecorder && mediaRecorder.state !== "inactive") {
-        try { mediaRecorder.stop(); } catch (_) {}
-      }
-      clearInterval(recInterval);
-      if (cameraStream) {
-        cameraStream.getTracks().forEach(track => track.stop());
-        cameraStream = null;
-      }
-      const preview = document.getElementById("cameraPreview");
-      if (preview) {
-        preview.srcObject = null;
-      }
-    }
+   function stopCameraStream() {
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    try { mediaRecorder.stop(); } catch (_) {}
+  }
+  clearInterval(recInterval);
+
+  const preview = document.getElementById("cameraPreview");
+  if (preview) {
+    try { preview.pause(); } catch (_) {}
+    preview.srcObject = null;
+  }
+
+  if (cameraStream) {
+    cameraStream.getTracks().forEach((track) => {
+      try { track.stop(); } catch (_) {}
+    });
+    cameraStream = null;
+  }
+}
 
     async function openFullscreenCamera() {
       resetModalRecorderState();
@@ -702,45 +707,48 @@
       document.getElementById("fullscreenCameraModal").classList.add("hidden");
     }
 
-    async function startCameraStream(facing = currentFacingMode) {
-      stopCameraStream();
-      await new Promise((r) => setTimeout(r, 150));
+  
+async function startCameraStream(facing = currentFacingMode) {
+  stopCameraStream();
+  // ລໍຖ້າໃຫ້ Android/driver ປ່ອຍກ້ອງກ່ອນເປີດກ້ອງໃໝ່
+  await new Promise((r) => setTimeout(r, 350));
 
-      currentFacingMode = facing;
-      updateCameraMirrorStyle();
+  currentFacingMode = facing;
+  updateCameraMirrorStyle();
 
-      const preview = document.getElementById("cameraPreview");
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-        throw new Error("UNSUPPORTED");
-      }
+  const preview = document.getElementById("cameraPreview");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+    throw new Error("UNSUPPORTED");
+  }
 
-      const constraintCandidates = [
-        { video: { facingMode: { exact: currentFacingMode }, width: { ideal: 640 }, height: { ideal: 480 } }, audio: true },
-        { video: { facingMode: { exact: currentFacingMode } }, audio: true },
-        { video: { facingMode: currentFacingMode, width: { ideal: 640 }, height: { ideal: 480 } }, audio: true },
-        { video: { facingMode: currentFacingMode }, audio: true }
-      ];
+  const constraintCandidates = [
+    { video: { facingMode: { ideal: currentFacingMode } }, audio: true },
+    { video: { facingMode: currentFacingMode }, audio: true },
+    { video: { facingMode: { exact: currentFacingMode } }, audio: false },
+    { video: true, audio: true }
+  ];
 
-      let stream = null;
-      let lastError = null;
+  let stream = null;
+  let lastError = null;
 
-      for (const constraints of constraintCandidates) {
-        try {
-          stream = await navigator.mediaDevices.getUserMedia(constraints);
-          break;
-        } catch (err) {
-          lastError = err;
-        }
-      }
-
-      if (!stream) {
-        throw lastError || new Error("CAMERA_SWITCH_FAILED");
-      }
-
-      cameraStream = stream;
-      preview.srcObject = cameraStream;
-      await preview.play().catch(() => {});
+  for (const constraints of constraintCandidates) {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia(constraints);
+      break;
+    } catch (err) {
+      lastError = err;
+      await new Promise((r) => setTimeout(r, 200));
     }
+  }
+
+  if (!stream) {
+    throw lastError || new Error("CAMERA_SWITCH_FAILED");
+  }
+
+  cameraStream = stream;
+  preview.srcObject = cameraStream;
+  await preview.play().catch(() => {});
+}
 
     async function switchCameraFacing() {
       if (mediaRecorder && mediaRecorder.state === "recording") return;
