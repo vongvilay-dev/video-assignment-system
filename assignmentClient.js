@@ -3,6 +3,7 @@
 export const DEFAULT_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbyftey_CiIuPDmKkeSq_pfLVdRW9ASqXi-ELEODDQXdyr3x1cgQ9zDnpXETi4GYXVtGMw/exec";
 
+
 const DEFAULT_API_URL = DEFAULT_SCRIPT_URL;
 
 export const SUBMISSION_STATUS = Object.freeze({
