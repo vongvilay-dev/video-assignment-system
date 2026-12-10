@@ -19,16 +19,27 @@ export function createAssignmentClient({
 } = {}) {
   const normalizedRole = role === "admin" ? "admin" : "user";
   const targetUrl = apiUrl || DEFAULT_SCRIPT_URL;
+  let currentAdminKey = String(adminKey || "").trim();
+
+  function setPassword(nextPass) {
+    currentAdminKey = String(nextPass || "").trim();
+    return currentAdminKey;
+  }
+
+  function getPassword(explicitPass) {
+    return String(explicitPass !== undefined ? explicitPass : currentAdminKey).trim();
+  }
 
   function buildHeaders(extraHeaders = {}, useTextPlain = false) {
+    const activePass = getPassword();
     const headers = {
       "Content-Type": useTextPlain ? "text/plain;charset=utf-8" : "application/json",
       "X-Client-Role": normalizedRole,
       ...extraHeaders
     };
 
-    if (normalizedRole === "admin" && adminKey) {
-      headers["X-Admin-Key"] = adminKey;
+    if (normalizedRole === "admin" && activePass) {
+      headers["X-Admin-Key"] = activePass;
     }
 
     return headers;
@@ -155,19 +166,30 @@ export function createAssignmentClient({
   }
 
   async function getAdminData(password) {
-    return postAction("getData", { password });
+    return postAction("getData", { password: getPassword(password) });
   }
 
   async function updateGrade({ password, rowIndex, score, remark }) {
-    return postAction("updateGrade", { password, rowIndex, score, remark });
+    return postAction("updateGrade", {
+      password: getPassword(password),
+      rowIndex,
+      score,
+      remark
+    });
   }
 
   async function grantExtraSubmit({ password, rowIndex }) {
-    return postAction("grantExtraSubmit", { password, rowIndex });
+    return postAction("grantExtraSubmit", {
+      password: getPassword(password),
+      rowIndex
+    });
   }
 
   async function deleteRow({ password, rowIndex }) {
-    return postAction("deleteRow", { password, rowIndex });
+    return postAction("deleteRow", {
+      password: getPassword(password),
+      rowIndex
+    });
   }
 
   // --- Methods ແບບ REST ເດີມ ---
@@ -306,6 +328,7 @@ export function createAssignmentClient({
   return {
     role: normalizedRole,
     SUBMISSION_STATUS,
+    setPassword,
     postAction,
     checkQuota,
     uploadVideoSubmission,
