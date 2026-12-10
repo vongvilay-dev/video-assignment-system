@@ -1,7 +1,7 @@
 // assignmentClient.js
 // ໂຄ້ດກາງເຊື່ອມຕໍ່ຂໍ້ມູນສຳລັບທັງຝັ່ງ User ແລະ Admin
 export const DEFAULT_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbxGOx_FCmoQsndRALMMwl2GOGudFcsDb7Fo8FT0pEHWoMY2_PeALONPRuSEDGbEk4zlvw/exec";
+  "https://script.google.com/macros/s/AKfycbyftey_CiIuPDmKkeSq_pfLVdRW9ASqXi-ELEODDQXdyr3x1cgQ9zDnpXETi4GYXVtGMw/exec";
 
 const DEFAULT_API_URL = DEFAULT_SCRIPT_URL;
 
