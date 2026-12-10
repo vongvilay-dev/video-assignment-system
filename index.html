@@ -276,7 +276,7 @@
         </div>
 
         <div style="display:flex; gap:8px;">
-          <button type="button" id="btnSwitchCamera" class="fs-btn-icon" onclick="switchCameraFacing()">
+          <button type="button" id="btnSwitchCamera" class="fs-btn-icon hidden" onclick="switchCameraFacing()">
             🔄 ສະຫຼັບກ້ອງ
           </button>
           <button type="button" id="btnCloseCamera" class="fs-btn-icon" onclick="closeFullscreenCamera()">
@@ -668,31 +668,31 @@
       }
     }
 
-   function stopCameraStream() {
-  if (mediaRecorder && mediaRecorder.state !== "inactive") {
-    try { mediaRecorder.stop(); } catch (_) {}
-  }
-  clearInterval(recInterval);
+    function stopCameraStream() {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        try { mediaRecorder.stop(); } catch (_) {}
+      }
+      clearInterval(recInterval);
 
-  const preview = document.getElementById("cameraPreview");
-  if (preview) {
-    try { preview.pause(); } catch (_) {}
-    preview.srcObject = null;
-  }
+      const preview = document.getElementById("cameraPreview");
+      if (preview) {
+        try { preview.pause(); } catch (_) {}
+        preview.srcObject = null;
+      }
 
-  if (cameraStream) {
-    cameraStream.getTracks().forEach((track) => {
-      try { track.stop(); } catch (_) {}
-    });
-    cameraStream = null;
-  }
-}
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((track) => {
+          try { track.stop(); } catch (_) {}
+        });
+        cameraStream = null;
+      }
+    }
 
     async function openFullscreenCamera() {
       resetModalRecorderState();
       document.getElementById("fullscreenCameraModal").classList.remove("hidden");
       try {
-        await startCameraStream(currentFacingMode);
+        await startCameraStream("environment");
       } catch (err) {
         useFallbackCapture = true;
         document.getElementById("fallbackCaptureBox").classList.remove("hidden");
@@ -707,48 +707,46 @@
       document.getElementById("fullscreenCameraModal").classList.add("hidden");
     }
 
-  
-async function startCameraStream(facing = currentFacingMode) {
-  stopCameraStream();
-  // ລໍຖ້າໃຫ້ Android/driver ປ່ອຍກ້ອງກ່ອນເປີດກ້ອງໃໝ່
-  await new Promise((r) => setTimeout(r, 350));
+    async function startCameraStream(facing = "environment") {
+      stopCameraStream();
+      await new Promise((r) => setTimeout(r, 350));
 
-  currentFacingMode = facing;
-  updateCameraMirrorStyle();
+      currentFacingMode = facing;
+      updateCameraMirrorStyle();
 
-  const preview = document.getElementById("cameraPreview");
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-    throw new Error("UNSUPPORTED");
-  }
+      const preview = document.getElementById("cameraPreview");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        throw new Error("UNSUPPORTED");
+      }
 
-  const constraintCandidates = [
-    { video: { facingMode: { ideal: currentFacingMode } }, audio: true },
-    { video: { facingMode: currentFacingMode }, audio: true },
-    { video: { facingMode: { exact: currentFacingMode } }, audio: false },
-    { video: true, audio: true }
-  ];
+      const constraintCandidates = [
+        { video: { facingMode: { ideal: currentFacingMode } }, audio: true },
+        { video: { facingMode: currentFacingMode }, audio: true },
+        { video: { facingMode: { exact: currentFacingMode } }, audio: false },
+        { video: true, audio: true }
+      ];
 
-  let stream = null;
-  let lastError = null;
+      let stream = null;
+      let lastError = null;
 
-  for (const constraints of constraintCandidates) {
-    try {
-      stream = await navigator.mediaDevices.getUserMedia(constraints);
-      break;
-    } catch (err) {
-      lastError = err;
-      await new Promise((r) => setTimeout(r, 200));
+      for (const constraints of constraintCandidates) {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia(constraints);
+          break;
+        } catch (err) {
+          lastError = err;
+          await new Promise((r) => setTimeout(r, 200));
+        }
+      }
+
+      if (!stream) {
+        throw lastError || new Error("CAMERA_SWITCH_FAILED");
+      }
+
+      cameraStream = stream;
+      preview.srcObject = cameraStream;
+      await preview.play().catch(() => {});
     }
-  }
-
-  if (!stream) {
-    throw lastError || new Error("CAMERA_SWITCH_FAILED");
-  }
-
-  cameraStream = stream;
-  preview.srcObject = cameraStream;
-  await preview.play().catch(() => {});
-}
 
     async function switchCameraFacing() {
       if (mediaRecorder && mediaRecorder.state === "recording") return;
@@ -787,7 +785,6 @@ async function startCameraStream(facing = currentFacingMode) {
       document.getElementById("btnStopRec").classList.add("hidden");
       document.getElementById("btnRetake").classList.add("hidden");
       document.getElementById("btnUseVideo").classList.add("hidden");
-      document.getElementById("btnSwitchCamera").disabled = false;
     }
 
     function startRecording() {
@@ -833,7 +830,6 @@ async function startCameraStream(facing = currentFacingMode) {
 
         document.getElementById("btnRetake").classList.remove("hidden");
         document.getElementById("btnUseVideo").classList.remove("hidden");
-        document.getElementById("btnSwitchCamera").disabled = false;
       };
 
       mediaRecorder.start(1000);
@@ -844,7 +840,6 @@ async function startCameraStream(facing = currentFacingMode) {
       document.getElementById("btnStopRec").classList.remove("hidden");
       document.getElementById("btnRetake").classList.add("hidden");
       document.getElementById("btnUseVideo").classList.add("hidden");
-      document.getElementById("btnSwitchCamera").disabled = true;
 
       recInterval = setInterval(() => {
         recSeconds++;
@@ -868,7 +863,7 @@ async function startCameraStream(facing = currentFacingMode) {
       resetModalRecorderState();
       if (!cameraStream) {
         try {
-          await startCameraStream(currentFacingMode);
+          await startCameraStream("environment");
         } catch (_) {}
       }
     }
