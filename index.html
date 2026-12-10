@@ -179,7 +179,7 @@
     }
     .btn-delete:hover { background: #b91c1c; }
 
-    .hidden { display: none; }
+    .hidden { display: none !important; }
     .alert { padding: 12px; border-radius: 8px; margin-top: 15px; font-weight: 600; text-align: center; }
     .alert-success { background: #dcfce7; color: #166534; }
     .alert-error { background: #fee2e2; color: #991b1b; }
@@ -187,7 +187,7 @@
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- Navbar: ຊ່ອນເມນູແອັດມິນ ແລະ ສະແດງເມນູສົ່ງງານເປັນຄ່າເລີ່ມຕົ້ນ -->
   <div class="navbar">
     <h2>📹 ລະບົບສົ່ງວິດີໂອຖ່າຍສົດ</h2>
     <div class="nav-btns">
@@ -243,7 +243,6 @@
               🎥 ຖ່າຍວິດີໂອ
             </button>
 
-            <!-- ສະແດງວິດີໂອທີ່ຖ່າຍແລ້ວໃນໜ້າຟອມ -->
             <div id="attachedVideoBox" class="attached-box hidden">
               <div style="font-weight: 700; color: #166534; margin-bottom: 6px;">
                 ✅ ແນບວິດີໂອຖ່າຍສົດແລ້ວ (<span id="attachedSizeLabel">0 MB</span>)
@@ -255,7 +254,6 @@
               </div>
             </div>
 
-            <!-- Fallback ສຳລັບອຸປະກອນທີ່ບໍ່ຮອງຮັບ MediaRecorder -->
             <div id="fallbackCaptureBox" class="hidden" style="margin-top: 10px;">
               <input type="file" id="videoFileFallback" accept="video/*" capture="environment">
             </div>
@@ -421,11 +419,11 @@
     let currentScorePeriod = "week";
 
     let cameraStream = null;
-    let currentFacingMode = "environment"; // "environment" = ກ້ອງຫຼັງ, "user" = ກ້ອງໜ້າ
+    let currentFacingMode = "environment";
     let mediaRecorder = null;
     let recordedChunks = [];
-    let draftRecordedBlob = null; // ວິດີໂອທີ່ຖ່າຍສົດໃນ modal (ລໍຖ້າກົດ "ໃຊ້ວິດີໂອນີ້")
-    let confirmedVideoBlob = null; // ວິດີໂອທີ່ຢືນຢັນແລ້ວເພື່ອສົ່ງຟອມ
+    let draftRecordedBlob = null;
+    let confirmedVideoBlob = null;
     let attachedObjectUrl = null;
     let draftObjectUrl = null;
     let recInterval = null;
@@ -669,65 +667,99 @@
         modeBadge.innerText = "ກ້ອງຫຼັງ";
       }
     }
-async function startCameraStream(facing = currentFacingMode) {
-  stopCameraStream();
-  await new Promise((r) => setTimeout(r, 150));
 
-  currentFacingMode = facing;
-  updateCameraMirrorStyle();
-
-  const preview = document.getElementById("cameraPreview");
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-    throw new Error("UNSUPPORTED");
-  }
-
-  const constraintCandidates = [
-    { video: { facingMode: { exact: currentFacingMode }, width: { ideal: 640 }, height: { ideal: 480 } }, audio: true },
-    { video: { facingMode: { exact: currentFacingMode } }, audio: true },
-    { video: { facingMode: currentFacingMode, width: { ideal: 640 }, height: { ideal: 480 } }, audio: true },
-    { video: { facingMode: currentFacingMode }, audio: true }
-  ];
-
-  let stream = null;
-  let lastError = null;
-
-  for (const constraints of constraintCandidates) {
-    try {
-      stream = await navigator.mediaDevices.getUserMedia(constraints);
-      break;
-    } catch (err) {
-      lastError = err;
+    function stopCameraStream() {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        try { mediaRecorder.stop(); } catch (_) {}
+      }
+      clearInterval(recInterval);
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+      const preview = document.getElementById("cameraPreview");
+      if (preview) {
+        preview.srcObject = null;
+      }
     }
-  }
 
-  if (!stream) {
-    throw lastError || new Error("CAMERA_SWITCH_FAILED");
-  }
+    async function openFullscreenCamera() {
+      resetModalRecorderState();
+      document.getElementById("fullscreenCameraModal").classList.remove("hidden");
+      try {
+        await startCameraStream(currentFacingMode);
+      } catch (err) {
+        useFallbackCapture = true;
+        document.getElementById("fallbackCaptureBox").classList.remove("hidden");
+        closeFullscreenCamera();
+        alert("⚠️ ບໍ່ສາມາດເປີດກ້ອງໃນໜ້າຕ່າງນີ້ໄດ້ ລະບົບໄດ້ເປີດຊ່ອງຖ່າຍວິດີໂອສຳຮອງໃຫ້ແລ້ວ.");
+      }
+    }
 
-  cameraStream = stream;
-  preview.srcObject = cameraStream;
-  await preview.play().catch(() => {});
-}
+    function closeFullscreenCamera() {
+      stopCameraStream();
+      resetModalRecorderState();
+      document.getElementById("fullscreenCameraModal").classList.add("hidden");
+    }
 
-async function switchCameraFacing() {
-  if (mediaRecorder && mediaRecorder.state === "recording") return;
-  const previousFacing = currentFacingMode;
-  const nextFacing = currentFacingMode === "environment" ? "user" : "environment";
-  const switchBtn = document.getElementById("btnSwitchCamera");
-  switchBtn.disabled = true;
+    async function startCameraStream(facing = currentFacingMode) {
+      stopCameraStream();
+      await new Promise((r) => setTimeout(r, 150));
 
-  try {
-    await startCameraStream(nextFacing);
-  } catch (err) {
-    try {
-      await startCameraStream(previousFacing);
-    } catch (_) {}
-    alert(`❌ ບໍ່ສາມາດສະຫຼັບກ້ອງໄດ້ໃນອຸປະກອນນີ້ (${err && err.name ? err.name : "Error"}).`);
-  } finally {
-    switchBtn.disabled = false;
-  }
-}
+      currentFacingMode = facing;
+      updateCameraMirrorStyle();
 
+      const preview = document.getElementById("cameraPreview");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        throw new Error("UNSUPPORTED");
+      }
+
+      const constraintCandidates = [
+        { video: { facingMode: { exact: currentFacingMode }, width: { ideal: 640 }, height: { ideal: 480 } }, audio: true },
+        { video: { facingMode: { exact: currentFacingMode } }, audio: true },
+        { video: { facingMode: currentFacingMode, width: { ideal: 640 }, height: { ideal: 480 } }, audio: true },
+        { video: { facingMode: currentFacingMode }, audio: true }
+      ];
+
+      let stream = null;
+      let lastError = null;
+
+      for (const constraints of constraintCandidates) {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia(constraints);
+          break;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+
+      if (!stream) {
+        throw lastError || new Error("CAMERA_SWITCH_FAILED");
+      }
+
+      cameraStream = stream;
+      preview.srcObject = cameraStream;
+      await preview.play().catch(() => {});
+    }
+
+    async function switchCameraFacing() {
+      if (mediaRecorder && mediaRecorder.state === "recording") return;
+      const previousFacing = currentFacingMode;
+      const nextFacing = currentFacingMode === "environment" ? "user" : "environment";
+      const switchBtn = document.getElementById("btnSwitchCamera");
+      switchBtn.disabled = true;
+
+      try {
+        await startCameraStream(nextFacing);
+      } catch (err) {
+        try {
+          await startCameraStream(previousFacing);
+        } catch (_) {}
+        alert(`❌ ບໍ່ສາມາດສະຫຼັບກ້ອງໄດ້ໃນອຸປະກອນນີ້ (${err && err.name ? err.name : "Error"}).`);
+      } finally {
+        switchBtn.disabled = false;
+      }
+    }
 
     function resetModalRecorderState() {
       recordedChunks = [];
@@ -905,14 +937,10 @@ async function switchCameraFacing() {
       document.getElementById('adminLoginSection').classList.add('hidden');
       document.getElementById('adminDashboardSection').classList.add('hidden');
 
-      if (tab === 'user') {
-        document.getElementById('btnNavUser').classList.add('active');
-        document.getElementById('userSection').classList.remove('hidden');
-        applyUserAccessRules();
-      } else if (tab === 'scores') {
+      if (tab === 'scores') {
         document.getElementById('btnNavScores').classList.add('active');
         document.getElementById('userScoreSection').classList.remove('hidden');
-      } else {
+      } else if (tab === 'admin') {
         document.getElementById('btnNavAdmin').classList.add('active');
         if (currentAdminPass === "99922246") {
           document.getElementById('adminDashboardSection').classList.remove('hidden');
@@ -920,6 +948,10 @@ async function switchCameraFacing() {
         } else {
           document.getElementById('adminLoginSection').classList.remove('hidden');
         }
+      } else {
+        document.getElementById('btnNavUser').classList.add('active');
+        document.getElementById('userSection').classList.remove('hidden');
+        applyUserAccessRules();
       }
     }
 
@@ -1265,7 +1297,7 @@ async function switchCameraFacing() {
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      applyUserAccessRules();
+      switchTab('user');
     });
   </script>
 </body>
