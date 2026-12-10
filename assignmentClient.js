@@ -141,8 +141,11 @@ export function createAssignmentClient({
 
   // --- Methods ສຳລັບລະບົບສົ່ງວິດີໂອ & ກວດຄະແນນ (Code.gs) ---
 
-  async function checkQuota(senderName) {
-    return postAction("checkQuota", { senderName });
+  async function checkQuota(senderName, weekKey = "") {
+    return postAction("checkQuota", {
+      senderName,
+      ...(weekKey ? { weekKey } : {})
+    });
   }
 
   async function uploadVideoSubmission({
@@ -150,14 +153,16 @@ export function createAssignmentClient({
     taskTitle,
     fileName,
     mimeType,
-    fileData
+    fileData,
+    weekKey
   }) {
     return postAction("upload", {
       senderName,
       taskTitle,
       fileName,
       mimeType,
-      fileData
+      fileData,
+      ...(weekKey ? { weekKey } : {})
     });
   }
 
@@ -169,26 +174,37 @@ export function createAssignmentClient({
     return postAction("getData", { password: getPassword(password) });
   }
 
-  async function updateGrade({ password, rowIndex, score, remark }) {
+  async function updateGrade({ password, rowIndex, score, remark, id = "" } = {}) {
     return postAction("updateGrade", {
       password: getPassword(password),
       rowIndex,
       score,
-      remark
+      remark,
+      ...(id ? { id } : {})
     });
   }
 
-  async function grantExtraSubmit({ password, rowIndex }) {
+  async function grantExtraSubmit({ password, rowIndex, id = "" } = {}) {
     return postAction("grantExtraSubmit", {
       password: getPassword(password),
-      rowIndex
+      rowIndex,
+      ...(id ? { id } : {})
     });
   }
 
-  async function deleteRow({ password, rowIndex }) {
+  // ຮອງຮັບທັງ deleteRow({ password, rowIndex, id }) ແລະ deleteRow(rowIndex, password, id)
+  async function deleteRow(arg1, arg2, arg3) {
+    if (arg1 && typeof arg1 === "object") {
+      return postAction("deleteRow", {
+        password: getPassword(arg1.password),
+        rowIndex: arg1.rowIndex,
+        id: arg1.id || ""
+      });
+    }
     return postAction("deleteRow", {
-      password: getPassword(password),
-      rowIndex
+      password: getPassword(arg2),
+      rowIndex: arg1,
+      id: arg3 || ""
     });
   }
 
