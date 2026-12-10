@@ -1,11 +1,9 @@
-
 // assignmentClient.js
 // ໂຄ້ດກາງເຊື່ອມຕໍ່ຂໍ້ມູນສຳລັບທັງຝັ່ງ User ແລະ Admin
 export const DEFAULT_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbxGOx_FCmoQsndRALMMwl2GOGudFcsDb7Fo8FT0pEHWoMY2_PeALONPRuSEDGbEk4zlvw/exec";
 
-
-const DEFAULT_API_URL = "https://your-api-endpoint.example.com/submissions";
+const DEFAULT_API_URL = DEFAULT_SCRIPT_URL;
 
 export const SUBMISSION_STATUS = Object.freeze({
   DRAFT: "draft",
@@ -15,15 +13,16 @@ export const SUBMISSION_STATUS = Object.freeze({
 });
 
 export function createAssignmentClient({
-  apiUrl = DEFAULT_API_URL,
+  apiUrl = DEFAULT_SCRIPT_URL,
   role = "user", // "user" | "admin"
   adminKey = ""
 } = {}) {
   const normalizedRole = role === "admin" ? "admin" : "user";
+  const targetUrl = apiUrl || DEFAULT_SCRIPT_URL;
 
-  function buildHeaders(extraHeaders = {}) {
+  function buildHeaders(extraHeaders = {}, useTextPlain = false) {
     const headers = {
-      "Content-Type": "application/json",
+      "Content-Type": useTextPlain ? "text/plain;charset=utf-8" : "application/json",
       "X-Client-Role": normalizedRole,
       ...extraHeaders
     };
@@ -79,13 +78,13 @@ export function createAssignmentClient({
   }
 
   async function request(path = "", options = {}) {
-    const cleanBase = String(apiUrl).replace(/\/+$/, "");
+    const cleanBase = String(targetUrl).replace(/\/+$/, "");
     const cleanPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
     const url = `${cleanBase}${cleanPath}`;
 
     const res = await fetch(url, {
       ...options,
-      headers: buildHeaders(options.headers || {})
+      headers: buildHeaders(options.headers || {}, false)
     });
 
     if (!res.ok) {
@@ -107,7 +106,73 @@ export function createAssignmentClient({
     return res.json();
   }
 
-  // ດຶງລາຍການສົ່ງວຽກ
+  // ສົ່ງ action ໄປຫາ Google Apps Script (doPost)
+  async function postAction(action, payload = {}) {
+    const res = await fetch(String(targetUrl), {
+      method: "POST",
+      headers: buildHeaders({}, true),
+      body: JSON.stringify({ action, ...payload })
+    });
+
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(`ຕອບກັບຈາກ Server ບໍ່ແມ່ນ JSON: ${text.slice(0, 200)}`);
+    }
+
+    if (!res.ok) {
+      throw new Error(data?.message || `HTTP ${res.status}`);
+    }
+
+    return data;
+  }
+
+  // --- Methods ສຳລັບລະບົບສົ່ງວິດີໂອ & ກວດຄະແນນ (Code.gs) ---
+
+  async function checkQuota(senderName) {
+    return postAction("checkQuota", { senderName });
+  }
+
+  async function uploadVideoSubmission({
+    senderName,
+    taskTitle,
+    fileName,
+    mimeType,
+    fileData
+  }) {
+    return postAction("upload", {
+      senderName,
+      taskTitle,
+      fileName,
+      mimeType,
+      fileData
+    });
+  }
+
+  async function getUserScores(roomNumber) {
+    return postAction("getUserScores", { roomNumber });
+  }
+
+  async function getAdminData(password) {
+    return postAction("getData", { password });
+  }
+
+  async function updateGrade({ password, rowIndex, score, remark }) {
+    return postAction("updateGrade", { password, rowIndex, score, remark });
+  }
+
+  async function grantExtraSubmit({ password, rowIndex }) {
+    return postAction("grantExtraSubmit", { password, rowIndex });
+  }
+
+  async function deleteRow({ password, rowIndex }) {
+    return postAction("deleteRow", { password, rowIndex });
+  }
+
+  // --- Methods ແບບ REST ເດີມ ---
+
   async function listSubmissions({ assignmentId = "", status = "", studentId = "" } = {}) {
     const params = new URLSearchParams();
     if (assignmentId) params.set("assignmentId", assignmentId);
@@ -120,7 +185,6 @@ export function createAssignmentClient({
     return list.map(normalizeSubmission);
   }
 
-  // User ສົ່ງວຽກວິດີໂອ
   async function submitVideoAssignment({
     assignmentId,
     assignmentTitle = "",
@@ -176,7 +240,6 @@ export function createAssignmentClient({
     return normalizeSubmission(created?.data || created || payload);
   }
 
-  // Admin ກວດວຽກ / ໃຫ້ຄະແນນ / ໃຫ້ແກ້ໄຂ
   async function reviewSubmission(submissionId, {
     score = null,
     maxScore = 10,
@@ -223,8 +286,12 @@ export function createAssignmentClient({
     return normalizeSubmission(updated?.data || updated || { id: submissionId, ...patchPayload });
   }
 
-  // Admin ລຶບລາຍການສົ່ງວຽກ
-  async function deleteSubmission(submissionId) {
+  async function deleteSubmission(arg) {
+    if (arg && typeof arg === "object" && "rowIndex" in arg) {
+      return deleteRow(arg);
+    }
+
+    const submissionId = arg;
     if (normalizedRole !== "admin") {
       throw new Error("ສະເພາະ Admin ເທົ່ານັ້ນທີ່ສາມາດລຶບລາຍການໄດ້");
     }
@@ -240,6 +307,14 @@ export function createAssignmentClient({
   return {
     role: normalizedRole,
     SUBMISSION_STATUS,
+    postAction,
+    checkQuota,
+    uploadVideoSubmission,
+    getUserScores,
+    getAdminData,
+    updateGrade,
+    grantExtraSubmit,
+    deleteRow,
     listSubmissions,
     submitVideoAssignment,
     reviewSubmission,
